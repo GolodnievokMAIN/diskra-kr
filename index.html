@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#222139">
+<title>Дискра — практикум к КР</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --paper:#F4F3F9;--card:#FFFFFF;--ink:#222139;--ink-2:#4A4870;--muted:#6C6A8E;
+  --line:#DEDCEC;--line-2:#C8C5E0;
+  --accent:#4D45C8;--accent-ink:#FFFFFF;--accent-soft:#ECEAFD;
+  --band:#222139;--band-ink:#F3F2FF;--band-muted:#B5B2D8;--band-accent:#C4BFFF;--band-line:rgba(196,191,255,.22);
+  --hl:#FFE8A8;--hl-ink:#2E2405;
+  --ok:#1E7D5A;--ok-soft:#DFF3EA;--bad:#B23545;--bad-soft:#F9E3E6;--warn:#8A5300;--warn-soft:#FFF2DA;
+  --add:#1E7D5A;--add-soft:#E3F4EC;
+  --serif:"Literata",Georgia,"Times New Roman",serif;
+  --sans:"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#121124;--card:#1B1A33;--ink:#ECEBFA;--ink-2:#C8C6E6;--muted:#9C9ABF;
+    --line:#2D2B4D;--line-2:#3D3B66;
+    --accent:#A39DFF;--accent-ink:#141329;--accent-soft:#272550;
+    --band:#222139;--band-ink:#F3F2FF;--band-muted:#AEABD4;--band-accent:#C4BFFF;--band-line:rgba(196,191,255,.2);
+    --hl:rgba(255,206,92,.2);--hl-ink:#FFE9B0;
+    --ok:#5CD3A1;--ok-soft:rgba(92,211,161,.13);--bad:#FF8B98;--bad-soft:rgba(255,139,152,.13);--warn:#FFC46A;--warn-soft:rgba(255,196,106,.11);
+    --add:#5CD3A1;--add-soft:rgba(92,211,161,.12);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#121124;--card:#1B1A33;--ink:#ECEBFA;--ink-2:#C8C6E6;--muted:#9C9ABF;
+  --line:#2D2B4D;--line-2:#3D3B66;
+  --accent:#A39DFF;--accent-ink:#141329;--accent-soft:#272550;
+  --band:#222139;--band-ink:#F3F2FF;--band-muted:#AEABD4;--band-accent:#C4BFFF;--band-line:rgba(196,191,255,.2);
+  --hl:rgba(255,206,92,.2);--hl-ink:#FFE9B0;
+  --ok:#5CD3A1;--ok-soft:rgba(92,211,161,.13);--bad:#FF8B98;--bad-soft:rgba(255,139,152,.13);--warn:#FFC46A;--warn-soft:rgba(255,196,106,.11);
+  --add:#5CD3A1;--add-soft:rgba(92,211,161,.12);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--band)}
+[hidden]{display:none!important}
+a{color:var(--accent);text-underline-offset:.18em}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+
+/* шапка */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--band);color:var(--band-ink);border-bottom:1px solid var(--band-line)}
+.top-in{max-width:880px;margin:0 auto;padding:0 20px;height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--band-ink);text-decoration:none;font-family:var(--serif);font-size:21px;font-weight:600}
+.brand-mark{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:rgba(196,191,255,.16);color:var(--band-accent);font-style:italic;font-size:18px}
+.tabs{display:flex;gap:2px}
+.tabs a{color:var(--band-muted);text-decoration:none;font-size:15px;padding:7px 12px;border-radius:999px;white-space:nowrap}
+.tabs a:hover{color:var(--band-ink)}
+.tabs a[aria-current="page"]{color:var(--band-ink);background:rgba(196,191,255,.18)}
+@media (max-width:560px){.brand-text{display:none}.tabs a{padding:7px 9px;font-size:14px}.top-in{padding:0 14px}}
+
+/* главная */
+.hero{background:var(--band);color:var(--band-ink);padding:40px 0 52px}
+.eyebrow{margin:0 0 12px;color:var(--band-muted);font-size:15px}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(40px,8vw,74px);line-height:1.02;letter-spacing:-.015em;margin:0 0 18px}
+.hero h1 em{font-style:italic;font-weight:500;color:var(--band-accent)}
+.hero .lead{font-size:18px;line-height:1.5;color:var(--band-muted);max-width:33em;margin:0}
+.kr{margin:26px 0 0;padding:12px 16px;border:1px solid var(--band-line);border-radius:12px;max-width:34em;font-size:15px;color:var(--band-ink)}
+.kr b{color:var(--band-accent);font-weight:600}
+.author{margin:14px 0 0;font-size:14px;color:var(--band-muted)}
+.author a{color:var(--band-accent)}
+.foot a{color:var(--muted)}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:40px 0 16px}
+.sec-head h2{font-family:var(--serif);font-size:26px;font-weight:600;margin:0}
+.sec-head .count{color:var(--muted);font-size:15px}
+.sheets{display:grid;gap:16px;grid-template-columns:1fr}
+@media (min-width:760px){.sheets{grid-template-columns:1fr 1fr}}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px 8px;scroll-margin-top:calc(env(safe-area-inset-top,0px) + 76px)}
+.sheet.is-target{animation:flash 1.6s ease-out}
+.sheet-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.sheet-h h3{font-family:var(--serif);font-size:22px;margin:0;font-weight:600}
+.sheet-n{color:var(--muted);font-size:14px}
+.sheet-topic{color:var(--muted);margin:4px 0 10px;font-size:15px}
+.plist{list-style:none;margin:0;padding:0}
+.plist li+li{border-top:1px solid var(--line)}
+.prow{display:flex;align-items:center;gap:12px;padding:11px 2px;text-decoration:none;color:var(--ink)}
+.prow:hover .ptitle{color:var(--accent)}
+.pcode{font-variant-numeric:tabular-nums;font-weight:600;min-width:64px;color:var(--ink-2)}
+.ptitle{flex:1;min-width:0}
+.tag{font-size:12.5px;color:var(--muted);border:1px solid var(--line-2);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--line-2);flex:none}
+.dot-learn{border-color:var(--warn);background:linear-gradient(90deg,var(--warn) 50%,transparent 50%)}
+.dot-know{border-color:var(--ok);background:var(--ok)}
+
+/* заголовки страниц */
+.page-head{padding:34px 0 6px}
+.crumbs{font-size:14px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap}
+.crumbs a{color:var(--muted)}
+.page-title{font-family:var(--serif);font-weight:600;font-size:clamp(28px,5vw,38px);line-height:1.15;margin:8px 0 6px}
+.p-code{color:var(--accent)}
+.lead{color:var(--ink-2);font-size:17px;max-width:40em;margin:6px 0}
+
+/* условие */
+.statement{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:16px 0 6px;font-family:var(--serif);font-size:18px;line-height:1.62}
+.statement p{margin:.45em 0}
+.statement .part{padding:6px 10px;margin:6px -10px;border-radius:8px}
+.statement .part.cur{background:var(--accent-soft)}
+.statement .note{font-family:var(--sans);font-size:14px;color:var(--muted)}
+.st-label{font-family:var(--sans);font-size:13px;color:var(--muted);margin-bottom:2px}
+
+.block{margin:30px 0}
+.block>h2{font-family:var(--serif);font-size:22px;font-weight:600;margin:0 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;padding:6px 12px;border:1px solid var(--line-2);border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font-size:15px;line-height:1.35}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip.small{font-size:14px;padding:3px 10px}
+.empty{border:1.5px dashed var(--line-2);border-radius:14px;padding:16px 20px;color:var(--ink-2)}
+.empty p{margin:.3em 0}
+
+/* статус */
+.seg{display:inline-flex;border:1px solid var(--line-2);border-radius:999px;padding:3px;background:var(--card);gap:2px;flex:none}
+.seg button{font-size:14px;border:0;background:transparent;color:var(--ink-2);padding:5px 12px;border-radius:999px;cursor:pointer}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg button[data-v="learn"][aria-pressed="true"]{background:var(--warn);color:var(--card)}
+.seg button[data-v="know"][aria-pressed="true"]{background:var(--ok);color:var(--card)}
+
+.pager{display:flex;justify-content:space-between;gap:12px;margin:40px 0 10px;border-top:1px solid var(--line);padding-top:16px}
+.pager a{text-decoration:none;color:var(--ink);display:flex;flex-direction:column;max-width:48%;line-height:1.35}
+.pager a small{color:var(--muted);font-size:13px;margin-bottom:2px}
+.pager a:hover{color:var(--accent)}
+.pager a.next{text-align:right;margin-left:auto}
+
+/* теория */
+.toc{margin:16px 0 4px;display:grid;gap:10px}
+.toc-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.toc-h{font-size:14px;color:var(--muted);min-width:82px}
+.tgroup{margin:34px 0}
+.tgroup-h{font-family:var(--serif);font-size:24px;font-weight:600;margin:0 0 6px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 22px 16px;margin:16px 0;scroll-margin-top:calc(env(safe-area-inset-top,0px) + 76px)}
+.tcard.is-target{animation:flash 1.6s ease-out}
+@keyframes flash{0%{box-shadow:0 0 0 3px var(--accent)}100%{box-shadow:0 0 0 0 transparent}}
+.tcard-h{font-family:var(--serif);font-size:23px;font-weight:600;margin:0;line-height:1.25}
+.src{margin:3px 0 12px;color:var(--muted);font-size:14px}
+.tcard h4{font-size:15px;font-weight:600;margin:18px 0 6px}
+.tcard p,.tcard li{font-family:var(--serif);font-size:17px;line-height:1.62}
+.tcard p{margin:.45em 0}
+.quote{border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;padding:10px 16px;margin:10px 0}
+.q-label,.ex-label{font-family:var(--sans);font-size:13px;font-weight:600}
+.q-label{color:var(--accent);margin-bottom:2px}
+.ex-label{color:var(--ink-2)}
+.how{padding-left:1.4em;margin:6px 0}
+.how li{margin:4px 0}
+.ex{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:14px 0}
+.ex-q{margin:4px 0 6px}
+.ex-steps{padding-left:1.4em;margin:4px 0}
+.ex-steps li{margin:6px 0}
+.trap,.alt{border-radius:10px;padding:10px 14px;margin:12px 0;font-family:var(--serif);font-size:16.5px;line-height:1.58}
+.trap{background:var(--warn-soft)}
+.trap b{color:var(--warn)}
+.alt{border-left:3px solid var(--line-2);border-radius:0;color:var(--ink-2)}
+.tnote{color:var(--ink-2)}
+.res{display:inline-block;background:var(--hl);color:var(--hl-ink);border:1.5px solid currentColor;border-radius:6px;padding:1px 8px;margin:2px 0;line-height:1.5}
+.used{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:14px}
+.used:empty{display:none}
+.used-h{color:var(--muted);margin-right:2px}
+
+/* рисунки */
+.fig{margin:14px 0;text-align:center}
+.fig>svg{width:100%;max-width:440px;height:auto;display:inline-block}
+.fig.wide>svg{max-width:600px}
+.fig.small>svg{max-width:340px}
+.fig figcaption{font-family:var(--sans);font-size:14px;color:var(--muted);margin-top:4px;line-height:1.45}
+.fig>svg text{font-family:var(--sans);font-size:15px;fill:var(--ink);text-anchor:middle;dominant-baseline:middle}
+.fig .cap{fill:var(--muted);font-size:14px}
+.fig .v,.fig .lab{font-family:var(--serif);font-style:italic;font-size:17px}
+.fig .lab.acc{fill:var(--accent)}
+.fig .lab.muted{fill:var(--muted)}
+.fig .node circle{fill:var(--card);stroke:var(--accent);stroke-width:2}
+.fig .ring{fill:none;stroke:var(--line-2);stroke-width:2}
+.fig .hint{fill:none;stroke:var(--muted);stroke-width:1.6}
+.fig .set{fill:var(--accent);fill-opacity:.07;stroke:var(--accent);stroke-opacity:.75;stroke-width:1.6}
+.fig .setname{font-family:var(--serif);font-style:italic;font-size:17px;fill:var(--accent)}
+.fig .num{font-weight:600;font-size:15px}
+.fig .zero{fill:var(--bad);font-weight:700}
+.fig .ball{fill:var(--accent)}
+.fig .bar{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.fig .edge{stroke:var(--ink-2);stroke-width:2}
+.fig .deg{fill:var(--accent);font-weight:600}
+.fig .arr{fill:none;stroke:var(--ink);stroke-width:1.8}
+.fig .arr-acc{fill:none;stroke:var(--accent);stroke-width:1.8}
+.fig .arr-dash{fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:5 4}
+.fig .arr-dash.acc{stroke:var(--accent)}
+.mk-ink{fill:var(--ink)}.mk-acc{fill:var(--accent)}.mk-muted{fill:var(--muted)}
+
+/* мини-таблицы */
+.mini{display:inline-grid;grid-template-columns:repeat(3,13px);gap:2px;vertical-align:-5px;margin:0 4px}
+.mini i{display:block;width:13px;height:13px;border:1px solid var(--line-2);border-radius:2px;background:var(--card)}
+.mini i.f{background:var(--accent);border-color:var(--accent)}
+.ngrid{display:inline-grid;grid-template-columns:repeat(3,34px);gap:3px;margin:6px 0}
+.ngrid b{display:grid;place-items:center;height:34px;border:1px solid var(--line-2);border-radius:6px;font-family:var(--sans);font-weight:500;background:var(--card)}
+.pgrid{border-collapse:collapse;margin:8px 0;font-family:var(--sans);font-size:15px}
+.pgrid th{font-weight:600;color:var(--muted);padding:4px 8px}
+.pgrid td{border:1px solid var(--line-2);padding:6px 10px;text-align:center;background:var(--card)}
+.pgrid td.x{background:var(--line);color:var(--muted)}
+.tblwrap{overflow-x:auto;max-width:100%}
+.pgrid.wide th,.pgrid.wide td{font-size:14px;padding:6px 8px;text-align:left}
+.props{margin:6px 0;padding-left:1.3em}
+.props li{margin:3px 0}
+
+/* решение */
+.sol-src{font-size:14px;color:var(--muted);margin:0 0 8px}
+.sol-intro{font-family:var(--serif);font-size:17px;line-height:1.62;margin:0 0 14px}
+.sol-intro p{margin:.45em 0}
+.sol-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.btn{font-size:15px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);padding:8px 14px;border-radius:10px;cursor:pointer;line-height:1.3}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.small{padding:5px 11px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+.link{border:0;background:none;color:var(--accent);cursor:pointer;padding:4px 0;font-size:15px;text-decoration:underline;text-underline-offset:.18em}
+.legend{font-size:14px;color:var(--muted);margin:2px 0 10px}
+.add{background:var(--add-soft);border-bottom:1.5px dashed var(--add);border-radius:3px;padding:0 2px}
+.steps{list-style:none;margin:0;padding:0}
+.step{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:12px 14px}
+.step-head{display:flex;gap:12px;align-items:center}
+.step-n{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:14px}
+.step.open .step-n{background:var(--accent);color:var(--accent-ink)}
+.step-t{flex:1;min-width:0;font-weight:500;line-height:1.4}
+.step-toggle{border:0;background:none;color:var(--accent);cursor:pointer;padding:4px 6px;font-size:14px;flex:none}
+.step-check{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0 0 40px;font-size:14px;color:var(--ink-2)}
+.step-body{font-family:var(--serif);font-size:17px;line-height:1.62;padding:8px 0 2px 40px}
+.step-body p{margin:.45em 0}
+.step-res{margin:.5em 0 .2em}
+.collapsed{height:0;overflow:hidden;visibility:hidden;padding-top:0!important;padding-bottom:0!important}
+@media (max-width:560px){.step-body,.step-check{padding-left:0}}
+input[data-check]{font-size:15px;width:8.5em;padding:6px 10px;border:1px solid var(--line-2);border-radius:8px;background:var(--paper);color:var(--ink);margin-left:4px}
+.fb{font-size:14px}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.answer{margin-top:18px;padding:14px 16px;border-radius:12px;border:1.5px solid var(--ink);background:var(--card)}
+.ans-h{font-family:var(--serif);font-weight:600;font-size:19px;margin-bottom:6px}
+.ans-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px;font-size:14px;color:var(--ink-2)}
+.opt{border:1px solid var(--line-2);background:var(--paper);color:var(--ink);padding:6px 14px;border-radius:999px;cursor:pointer;font-size:15px}
+.opt[aria-pressed="true"].is-ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.opt[aria-pressed="true"].is-bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.ans-body{font-family:var(--serif);font-size:17px;line-height:1.62}
+.ans-body p{margin:.4em 0}
+.short-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.short-h h2{font-family:var(--serif);font-size:22px;font-weight:600;margin:0}
+.short{background:var(--card);border:1.5px solid var(--ink);border-radius:14px;padding:14px 22px;font-family:var(--serif);font-size:17px;line-height:1.65}
+.short.collapsed{border-width:0}
+.short p{margin:.5em 0}
+.short ol{padding-left:1.3em;margin:.4em 0}
+.short li{margin:.35em 0}
+.short .fin{margin-top:.8em}
+.notes{margin-top:16px;padding:10px 16px;border-left:3px solid var(--warn);background:var(--warn-soft);border-radius:0 10px 10px 0;font-family:var(--serif);font-size:16.5px;line-height:1.6}
+.notes-h{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--warn);margin-bottom:2px}
+.notes p{margin:.4em 0}
+.muted-t{color:var(--muted);font-weight:400}
+
+/* прогресс */
+.meter{display:flex;height:10px;border-radius:999px;overflow:hidden;background:var(--line);max-width:420px;margin:12px 0 0}
+.m-know{background:var(--ok)}.m-learn{background:var(--warn)}
+.pg-sheet{margin:26px 0}
+.pg-sheet h2{font-family:var(--serif);font-size:22px;margin:0 0 8px;font-weight:600}
+.pg-list{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.pg-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px}
+.pg-row+.pg-row{border-top:1px solid var(--line)}
+.pg-link{color:var(--ink);text-decoration:none;display:flex;gap:10px;flex:1;min-width:210px}
+.pg-link:hover{color:var(--accent)}
+.pg-note{color:var(--muted);font-size:14px}
+
+/* MathJax */
+mjx-container{color:inherit}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%;margin:.5em 0!important;padding:2px 0}
+
+.foot{margin-top:56px;padding:22px 0 30px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+</style>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    macros: { mset: ['\\left(\\!\\!\\binom{#1}{#2}\\!\\!\\right)', 2] }
+  },
+  svg: { fontCache: 'global' },
+  options: { enableMenu: false },
+  startup: {
+    typeset: false,
+    ready: function () {
+      MathJax.startup.defaultReady();
+      MathJax.startup.promise.then(function () {
+        window.__mjReady = true;
+        document.dispatchEvent(new Event('mj-ready'));
+      });
+    }
+  }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" async></script>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#practice"><span class="brand-mark" aria-hidden="true">Д</span><span class="brand-text">Дискра</span></a>
+    <nav class="tabs" aria-label="Разделы">
+      <a href="#practice" data-tab="practice">Практика</a>
+      <a href="#theory" data-tab="theory">Теория</a>
+      <a href="#progress" data-tab="progress">Мой прогресс</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section id="view-practice" class="view">
+    <div class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Домашние задания 8–11</p>
+        <h1>Дискретная <em>математика</em></h1>
+        <p class="lead">Теория к каждой задаче и решения по шагам: сначала вспомни шаг сам, потом открой и сверь.</p>
+        <p class="kr"><b>На КР</b> будет 4 задачи — по одной из каждого листка.</p>
+        <p class="author">Автор: Максим Носков · <a href="https://t.me/Golodnievok" target="_blank" rel="noopener">TG: @Golodnievok</a></p>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="sec-head"><h2>Мои листки</h2><span class="count">4 листка</span></div>
+      <div class="sheets" id="sheets"></div>
+    </div>
+  </section>
+  <section id="view-problem" class="view" hidden></section>
+  <section id="view-theory" class="view" hidden>
+<div class="wrap">
+<header class="page-head">
+  <h1 class="page-title">Теория</h1>
+  <p class="lead">Определения и теоремы — дословно из конспекта лекций курса. Под ними — как этим пользоваться и пример на маленьких числах.</p>
+  <nav class="toc" id="toc" aria-label="Темы теории"></nav>
+</header>
+
+<section class="tgroup" data-sheet="8" aria-labelledby="tg8">
+<h2 class="tgroup-h" id="tg8">Листок 8. Перестановки, хоровод, включения и исключения</h2>
+
+<article class="tcard" id="card-t-sum-prod" data-t="t-sum-prod">
+<h3 class="tcard-h">Правило суммы и правило произведения</h3>
+<p class="src">Лекция 5, § 5.5</p>
+<div class="quote"><div class="q-label">Из конспекта</div>
+<p><b>Правило суммы</b> для нескольких попарно непересекающихся множеств: если \(A_i\cap A_j=\varnothing\) для всех \(1\le i&lt;j\le n\), то \[\Bigl|\,\bigcup_{i=1}^{n}A_i\Bigr|=\sum_{i=1}^{n}|A_i|.\]</p>
+<p><b>Правило произведения</b> для нескольких множеств: \[|A_1\times A_2\times\dots\times A_n|=|A_1|\cdot|A_2|\cdot\ldots\cdot|A_n|.\]</p>
+</div>
+<h4>Как применять</h4>
+<ol class="how">
+<li>Делим все варианты на случаи, которые не пересекаются, — числа вариантов в случаях <b>складываем</b>.</li>
+<li>Внутри случая собираем объект по шагам. Если число вариантов на каждом шаге не зависит от того, что выбрано раньше, — числа <b>перемножаем</b>.</li>
+</ol>
+<div class="ex"><div class="ex-label">Пример</div>
+<p class="ex-q">Сколько двузначных чисел, у которых ровно одна цифра нечётная?</p>
+<ol class="ex-steps">
+<li>Первая цифра нечётная (1, 3, 5, 7, 9), вторая чётная (0, 2, 4, 6, 8): <span class="res">\(5\cdot5=25\)</span></li>
+<li>Первая цифра чётная, вторая нечётная. Первая цифра не может быть 0, поэтому для неё 4 варианта (2, 4, 6, 8): <span class="res">\(4\cdot5=20\)</span></li>
+<li>Случаи не пересекаются: первая цифра либо чётная, либо нечётная. По правилу суммы: <span class="res">\(25+20=45\)</span></li>
+</ol></div>
+<div class="trap"><b>Ловушка.</b> Первая цифра числа не равна 0, поэтому чётных вариантов для неё 4, а не 5.</div>
+<div class="used" data-used="t-sum-prod"></div>
+</article>
+
+<article class="tcard" id="card-t-perm" data-t="t-perm">
+<h3 class="tcard-h">Перестановки и размещения</h3>
+<p class="src">Лекция 5, § 5.6–5.7</p>
+<div class="quote"><div class="q-label">Из конспекта</div>
+<p>«По определению, размещение из \(n\) по \(k\) — это слово длины \(k\) в алфавите из \(n\) символов, в котором все символы разные». Теорема 5.17: \[A_n^k=n(n-1)(n-2)\cdot\ldots\cdot(n-k+1)=\frac{n!}{(n-k)!}.\]</p>
+<p>«Перестановкой множества \(A\) называется любая биекция \(f\colon A\to A\)». Количество перестановок множества из \(n\) элементов — \(P_n\). Теорема 5.20: \(P_n=n!\)</p>
+</div>
+<div class="ex"><div class="ex-label">Пример</div>
+<ol class="ex-steps">
+<li>4 человека встают в шеренгу: <span class="res">\(P_4=4!=24\)</span></li>
+<li>Из 7 человек выбрать капитана и заместителя (порядок важен): <span class="res">\(A_7^2=7\cdot6=42\)</span></li>
+</ol></div>
+<div class="used" data-used="t-perm"></div>
+</article>
+
+<article class="tcard" id="card-t-circle" data-t="t-circle">
+<h3 class="tcard-h">Хоровод</h3>
+<p class="src">Лекция 9, задача 9.2 а; учебник DM-HSE-Draft, задача 2.36</p>
+<div class="quote"><div class="q-label">Из конспекта</div>
+<p>Задача 9.2 а: «Сколькими способами \(n\) разных людей могут встать в хоровод?» Решение заканчивается так: «хороводов в \(n\) раз меньше, чем шеренг из \(n\) человек. То есть ответ на задачу \(\dfrac{n!}{n}=(n-1)!\)».</p>
+</div>
+<h4>Почему так</h4>
+<ol class="how">
+<li>Встать в шеренгу \(n\) человек могут \(n!\) способами.</li>
+<li>Из шеренги хоровод получается однозначно: соседи берутся за руки, и первый — за руку с последним.</li>
+<li>Хоровод можно разорвать в \(n\) местах — получится \(n\) разных шеренг. Каждому хороводу соответствует ровно \(n\) шеренг.</li>
+<li>Поэтому хороводов в \(n\) раз меньше: \(\dfrac{n!}{n}=(n-1)!\)</li>
+</ol>
+<figure class="fig"><svg viewBox="0 0 400 170" role="img" aria-label="Два разных хоровода из трёх человек">
+<defs><marker id="mk-c" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="mk-muted"/></marker></defs>
+<circle cx="100" cy="80" r="50" class="ring"/>
+<path d="M 131 26.3 A 62 62 0 0 1 159.9 64" class="hint" marker-end="url(#mk-c)"/>
+<g class="node"><circle cx="100" cy="30" r="16"/><text x="100" y="31">А</text></g>
+<g class="node"><circle cx="143.3" cy="105" r="16"/><text x="143.3" y="106">Б</text></g>
+<g class="node"><circle cx="56.7" cy="105" r="16"/><text x="56.7" y="106">В</text></g>
+<text x="100" y="157" class="cap">А, Б, В</text>
+<circle cx="300" cy="80" r="50" class="ring"/>
+<path d="M 331 26.3 A 62 62 0 0 1 359.9 64" class="hint" marker-end="url(#mk-c)"/>
+<g class="node"><circle cx="300" cy="30" r="16"/><text x="300" y="31">А</text></g>
+<g class="node"><circle cx="343.3" cy="105" r="16"/><text x="343.3" y="106">В</text></g>
+<g class="node"><circle cx="256.7" cy="105" r="16"/><text x="256.7" y="106">Б</text></g>
+<text x="300" y="157" class="cap">А, В, Б</text>
+</svg><figcaption>Два разных хоровода из трёх человек (по часовой стрелке). Повороты круга новых вариантов не дают.</figcaption></figure>
+<div class="ex"><div class="ex-label">Пример: А, Б, В</div>
+<ol class="ex-steps">
+<li>Шеренг: <span class="res">\(3!=6\)</span></li>
+<li>Шеренги АБВ, БВА, ВАБ — это один и тот же хоровод, разорванный в разных местах. Хороводов: <span class="res">\(\dfrac{6}{3}=2\)</span></li>
+</ol></div>
+<div class="alt"><b>Другой взгляд (учебник, задача 2.36).</b> Смотрим на хоровод глазами одного участника. Его место не важно — повороты не различаем. Остальные \(n-1\) человек стоят по часовой стрелке от него в каком-то порядке: \((n-1)!\) вариантов.</div>
+<div class="trap"><b>Ловушка.</b> Повороты хоровода не различаем, а зеркальный порядок — это другой хоровод. Одинаковыми зеркальные варианты считают только для ожерелья без застёжки (задача 9.2 в).</div>
+<div class="used" data-used="t-circle"></div>
+</article>
+
+<article class="tcard" id="card-t-comb" data-t="t-comb">
+<h3 class="tcard-h">Сочетания, подмножества, слова</h3>
+<p class="src">Лекция 5, пример 5.14; лекция 6, § 6.1–6.2</p>
+<div class="quote"><div class="q-label">Из конспекта</div>
+<p>Сочетание из \(n\) элементов по \(k\) — это «подмножество \(n\)-элементного множества, в котором ровно \(k\) элементов»; их количество — \(C_n^k\). Теорема 6.1: \[C_n^k=\frac{n!}{k!\,(n-k)!}.\]</p>
+<p>Утверждение 6.2: «Количество подмножеств \(n\)-элементного множества равно \(2^n\)».</p>
+<p>Пример 5.14: слов длины \(n\) в алфавите из \(k\) символов — \(k^n\). Пример 6.3: двоичных слов длины \(n\), в которых ровно \(k\) единиц, — \(C_n^k\).</p>
+</div>
+<h4>Приём «сначала места, потом содержимое»</h4>
+<ol class="how">
+<li>Выбираем, на каких местах стоят символы одного типа: \(C_n^k\) способов.</li>
+<li>Заполняем все места — по правилу произведения.</li>
+</ol>
+<div class="ex"><div class="ex-label">Пример</div>
+<p class="ex-q">Сколько слов длины 4 из букв а, б, в, в которых ровно две буквы «а»?</p>
+<ol class="ex-steps">
+<li>Места для двух «а»: <span class="res">\(C_4^2=\dfrac{4\cdot3}{2}=6\)</span></li>
+<li>На двух оставшихся местах — «б» или «в»: <span class="res">\(2\cdot2=4\)</span></li>
+<li>Всего: <span class="res">\(6\cdot4=24\)</span></li>
+</ol></div>
+<div class="alt"><b>Закраска клеток</b> — это выбор подмножества клеток. Если часть клеток обязана быть закрашена, а остальные \(r\) клеток — как угодно, вариантов \(2^r\) (утверждение 6.2).</div>
+<div class="used" data-used="t-comb"></div>
+</article>
+
+<article class="tcard" id="card-t-ie" data-t="t-ie">
+<h3 class="tcard-h">Формула включений и исключений</h3>
+<p class="src">Лекция 8, § 8.1–8.2</p>
+<div class="quote"><div class="q-label">Из конспекта</div>
+<p>Утверждение 8.1: \(|A\cup B|=|A|+|B|-|A\cap B|\).</p>
+<p>Утверждение 8.2: \[|A\cup B\cup C|=|A|+|B|+|C|-|A\cap B|-|A\cap C|-|B\cap C|+|A\cap B\cap C|.\]</p>
+<p>Теорема 8.3 в компактном виде: \[|A_1\cup\ldots\cup A_n|=\sum_{\varnothing\ne J\subseteq\{1,\ldots,n\}}(-1)^{|J|+1}|A_J|,\qquad A_J=\bigcap_{i\in J}A_i.\]</p>
+</div>
+<h4>Почему так (рис. 8.1)</h4>
+<figure class="fig wide"><svg viewBox="0 0 600 210" role="img" aria-label="Сколько раз посчитан элемент каждой области на трёх шагах формулы">
+<g>
+<circle cx="80" cy="75" r="42" class="set"/><circle cx="120" cy="75" r="42" class="set"/><circle cx="100" cy="110" r="42" class="set"/>
+<text x="40" y="34" class="setname">A</text><text x="160" y="34" class="setname">B</text><text x="148" y="150" class="setname">C</text>
+<text x="58" y="65" class="num">1</text><text x="142" y="65" class="num">1</text><text x="100" y="135" class="num">1</text>
+<text x="100" y="58" class="num">2</text><text x="76" y="100" class="num">2</text><text x="124" y="100" class="num">2</text>
+<text x="100" y="85" class="num">3</text>
+<text x="100" y="196" class="cap">|A| + |B| + |C|</text>
+</g>
+<g transform="translate(200 0)">
+<circle cx="80" cy="75" r="42" class="set"/><circle cx="120" cy="75" r="42" class="set"/><circle cx="100" cy="110" r="42" class="set"/>
+<text x="40" y="34" class="setname">A</text><text x="160" y="34" class="setname">B</text><text x="148" y="150" class="setname">C</text>
+<text x="58" y="65" class="num">1</text><text x="142" y="65" class="num">1</text><text x="100" y="135" class="num">1</text>
+<text x="100" y="58" class="num">1</text><text x="76" y="100" class="num">1</text><text x="124" y="100" class="num">1</text>
+<text x="100" y="85" class="num zero">0</text>
+<text x="100" y="196" class="cap">− попарные пересечения</text>
+</g>
+<g transform="translate(400 0)">
+<circle cx="80" cy="75" r="42" class="set"/><circle cx="120" cy="75" r="42" class="set"/><circle cx="100" cy="110" r="42" class="set"/>
+<text x="40" y="34" class="setname">A</text><text x="160" y="34" class="setname">B</text><text x="148" y="150" class="setname">C</text>
+<text x="58" y="65" class="num">1</text><text x="142" y="65" class="num">1</text><text x="100" y="135" class="num">1</text>
+<text x="100" y="58" class="num">1</text><text x="76" y="100" class="num">1</text><text x="124" y="100" class="num">1</text>
+<text x="100" y="85" class="num">1</text>
+<text x="100" y="196" class="cap">+ тройное пересечение</text>
+</g>
+</svg><figcaption>Числа — сколько раз посчитан элемент каждой области после очередного шага.</figcaption></figure>
+<h4>Как выбирать множества</h4>
+<ol class="how">
+<li>\(A_i\) — объекты, у которых есть \(i\)-е свойство (например, «закрашена \(i\)-я линия»).</li>
+<li>Пересечение — объекты, у которых все выбранные свойства сразу. Его считаем напрямую.</li>
+<li>Если все пересечения одного вида равны по размеру, слагаемые заменяются на «количество · размер» (так в § 8.5 и задаче 9.5). Если не равны — делим их на типы.</li>
+<li>Если нужно «ни одного свойства», вычитаем объединение из всех: \(|U|-|A_1\cup\ldots\cup A_n|\).</li>
+</ol>
+<div class="ex"><div class="ex-label">Пример 1</div>
+<p class="ex-q">В классе 30 человек: 18 ходят на футбол, 12 — на шахматы, 5 — и туда, и туда. Сколько не ходят никуда?</p>
+<ol class="ex-steps">
+<li>Ходят хотя бы куда-то: <span class="res">\(18+12-5=25\)</span></li>
+<li>Не ходят никуда: <span class="res">\(30-25=5\)</span></li>
+</ol></div>
+<div class="ex"><div class="ex-label">Пример 2 (слова)</div>
+<p class="ex-q">Сколько двоичных слов длины 4 содержат подслово 10?</p>
+<ol class="ex-steps">
+<li>\(A_i\) — слова, где 10 стоит на местах \(i,\ i+1\) (\(i=1,2,3\)). Два места заняты, два свободны: \(|A_i|=2^2=4\), сумма <span class="res">\(3\cdot4=12\)</span></li>
+<li>\(A_1\cap A_2\): на месте 2 должен стоять и 0, и 1 — невозможно, \(|A_1\cap A_2|=0\). Так же \(|A_2\cap A_3|=0\).</li>
+<li>\(A_1\cap A_3\) — только слово 1010: <span class="res">\(|A_1\cap A_3|=1\)</span> Тройное пересечение пусто.</li>
+<li>Итог: <span class="res">\(12-1=11\)</span> Проверка: без подслова 10 только 0000, 0001, 0011, 0111, 1111, и \(16-5=11\).</li>
+</ol></div>
+<div class="trap"><b>Ловушка.</b> Посчитай, сколько слагаемых каждого вида: из 4 множеств пар \(C_4^2=6\), троек \(C_4^3=4\). И проверь, одинаковы ли они по размеру.</div>
+<div class="used" data-used="t-ie"></div>
+</article>
+</section>
+
+<section class="tgroup" data-sheet="9" aria-labelledby="tg9">
+<h2 class="tgroup-h" id="tg9">Листок 9. Разбиения на пары, шары и перегородки</h2>
+
+<article class="tcard" id="card-t-pairs" data-t="t-pairs">
+<h3 class="tcard-h">Разбиение на пары</h3>
+<p class="src">Лекция 8, § 8.6, доказательство теоремы 8.7; тот же приём — в теоремах 6.1 и 7.4</p>
+<div class="quote"><div class="q-label">Из конспекта</div>
+<p>В доказательстве теоремы 8.7 сначала считаем, что подмножества «различимые (помеченные)», — получается мультиномиальный коэффициент. «Осталось вспомнить, что коробки у нас на самом деле неразличимые»: коробок размера \(i\) — \(l_i\) штук, их перестановок \(l_i!\), и «именно столько раз мы учли каждое разбиение», поэтому делим.</p>
+<p>Для разбиения \(2m\) элементов на \(m\) пар (\(l_2=m\)) получается \[\frac{(2m)!}{m!\,(2!)^m}.\]</p>
+</div>
+<h4>Приём «посчитать с порядком и поделить»</h4>
+<ol class="how">
+<li>Выстраиваем все \(2m\) предметов в ряд: \((2m)!\) способов. Первые два — первая пара, следующие два — вторая и т. д.</li>
+<li>Каждое разбиение посчитано много раз: порядок внутри пар — \((2!)^m\), порядок самих пар — \(m!\).</li>
+<li>Делим: \(\dfrac{(2m)!}{m!\,(2!)^m}\).</li>
+</ol>
+<div class="ex"><div class="ex-label">Пример</div>
+<p class="ex-q">4 разных носка \(a,b,c,d\) разбить на пары.</p>
+<ol class="ex-steps">
+<li><span class="res">\(\dfrac{4!}{2!\cdot(2!)^2}=\dfrac{24}{8}=3\)</span></li>
+<li>Проверка перечислением: \(\{ab,cd\}\), \(\{ac,bd\}\), \(\{ad,bc\}\) — ровно 3.</li>
+</ol></div>
+<div class="alt"><b>Связь с Д7.2.</b> Там прообраз каждого \(y\in[4]\) — двухэлементное множество, то есть 8 элементов разбиты на 4 пары, <i>помеченные</i> значениями 1–4: \(\dfrac{8!}{(2!)^4}=2520\). Если пары не помечены, делим ещё на \(4!\): \(\dfrac{2520}{24}=105\).</div>
+<div class="alt"><b>Одинаковые предметы.</b> Если носки одного цвета не отличаются, формула выше не работает: разные разбиения дают один и тот же набор пар цветов. Тогда описываем набор пар цветов и перебираем случаи (лекция 2, § 2.1: перечислить все частные случаи, объяснить, что других нет, и разобрать каждый), складывая по правилу суммы.</div>
+<div class="used" data-used="t-pairs"></div>
+</article>
+
+<article class="tcard" id="card-t-multiset" data-t="t-multiset">
+<h3 class="tcard-h">Сочетания с повторениями: шары и перегородки</h3>
+<p class="src">Лекция 7, § 7.3, задача 7.8, теорема 7.9</p>
+<div class="quote"><div class="q-label">Из конспекта</div>
+<p>«…нам нужно найти количество решений уравнения \(a_1+\ldots+a_n=k\) в натуральных числах. Это число традиционно называется числом сочетаний с повторениями из \(n\) по \(k\). Обозначим его \(\mset{n}{k}\)».</p>
+<p>Задача 7.8: «Сколько есть вариантов разделить \(k\) одинаковых монет между \(n\) людьми?» — то же число.</p>
+<p>Теорема 7.9: \(\mset{n}{k}=C_{n+k-1}^{k}\). То же самое — \(C_{k+n-1}^{n-1}\): так записано на занятии с репетитором (Д7.1 г).</p>
+</div>
+<p class="tnote">В курсе натуральные числа начинаются с 0 (определение 5.8: \([n]=\{0,1,\ldots,n-1\}\)), поэтому здесь \(a_i\ge0\).</p>
+<h4>Шары и перегородки (доказательство теоремы 7.9)</h4>
+<ol class="how">
+<li>Выкладываем в ряд \(k\) шаров и \(n-1\) перегородку: всего \(n+k-1\) позиций.</li>
+<li>Шары до первой перегородки получает первый, между первой и второй — второй, …, после последней — \(n\)-й.</li>
+<li>Расстановка и решение уравнения однозначно соответствуют друг другу. Выбираем, какие \(k\) позиций заняты шарами: \(C_{n+k-1}^{k}\).</li>
+</ol>
+<figure class="fig"><svg viewBox="0 0 420 100" role="img" aria-label="Шесть шаров и три перегородки: решение 2, 1, 0, 3">
+<circle cx="40" cy="38" r="12" class="ball"/><circle cx="82" cy="38" r="12" class="ball"/>
+<line x1="124" y1="14" x2="124" y2="62" class="bar"/>
+<circle cx="166" cy="38" r="12" class="ball"/>
+<line x1="208" y1="14" x2="208" y2="62" class="bar"/>
+<line x1="250" y1="14" x2="250" y2="62" class="bar"/>
+<circle cx="292" cy="38" r="12" class="ball"/><circle cx="334" cy="38" r="12" class="ball"/><circle cx="376" cy="38" r="12" class="ball"/>
+<text x="61" y="86" class="cap">a₁ = 2</text><text x="166" y="86" class="cap">a₂ = 1</text><text x="229" y="86" class="cap">a₃ = 0</text><text x="334" y="86" class="cap">a₄ = 3</text>
+</svg><figcaption>\(n=4\) человека, \(k=6\) монет: 3 перегородки, всего 9 позиций. Здесь решение \((2,1,0,3)\).</figcaption></figure>
+<div class="ex"><div class="ex-label">Пример</div>
+<p class="ex-q">6 одинаковых конфет раздать 3 детям (можно кому-то не дать ничего).</p>
+<ol class="ex-steps">
+<li>\(n=3\) переменных, сумма \(k=6\): 6 шаров и 2 перегородки, всего 8 позиций.</li>
+<li><span class="res">\(C_8^6=C_8^2=\dfrac{8\cdot7}{2}=28\)</span></li>
+</ol></div>
+<div class="trap"><b>Обозначения.</b> В лекции и на занятии с репетитором \(n\) — число людей (коробок), \(k\) — число шаров. В рукописном конспекте буквы наоборот: \(n\) — шарики, \(k\) — коробки, ответ \(C_{n+k-1}^{k-1}\). Формула та же; в решениях пиши как в лекции.</div>
+<div class="used" data-used="t-multiset"></div>
+</article>
+
+<article class="tcard" id="card-t-bounds" data-t="t-bounds">
+<h3 class="tcard-h">Ограничения снизу и сверху</h3>
+<p class="src">Лекция 9, задачи 9.4 и 9.5</p>
+<div class="quote"><div class="q-label">Из конспекта</div>
+<p>Задача 9.4 (не меньше номера коробки): «Положим в каждую коробку столько шариков, сколько в ней и так должно лежать… пусть \(y_i=x_i-i\)». Остаток раскладываем шарами и перегородками.</p>
+<p>Задача 9.5 (не больше заданного): формула включений и исключений, где множество \(A_i\) состоит из раздач, в которых \(i\)-му досталось больше разрешённого.</p>
+</div>
+<h4>Как применять</h4>
+<ol class="how">
+<li><b>Снизу</b> (\(x_i\ge m_i\)): кладём обязательные \(m_i\) шаров, \(y_i=x_i-m_i\ge0\), сумма уменьшается на \(m_1+\ldots+m_n\).</li>
+<li><b>Сверху</b> (\(x_i\le M_i\)): «плохое» множество \(A_i\) — где \(x_i\ge M_i+1\). Для \(A_i\) заранее кладём \(M_i+1\) шар в \(i\)-ю коробку, остальное — шарами и перегородками.</li>
+<li>Проверяем, какие пересечения пусты: если обязательных шаров больше, чем всего, — пересечение пусто.</li>
+</ol>
+<div class="ex"><div class="ex-label">Пример (лекция, задача 9.5 а)</div>
+<p class="ex-q">13 одинаковых шариков раздать 5 людям так, чтобы никому не досталось больше 6.</p>
+<ol class="ex-steps">
+<li>Без ограничений: 13 шаров и 4 перегородки: <span class="res">\(C_{17}^{4}=2380\)</span></li>
+<li>\(|A_i|\): даём \(i\)-му 7 шариков, остальные 6 — как угодно: \(C_{10}^{4}=210\). Таких \(i\) пять: <span class="res">\(5\cdot210=1050\)</span></li>
+<li>Двоим по 7 дать нельзя: \(7+7=14&gt;13\), все пересечения пусты.</li>
+<li>Ответ: <span class="res">\(2380-1050=1330\)</span></li>
+</ol></div>
+<div class="trap"><b>Ловушка.</b> Ограничение сверху, которое выполняется само (после замены осталось меньше шаров, чем разрешено), можно не учитывать — но в решении это надо сказать.</div>
+<div class="used" data-used="t-bounds"></div>
+</article>
+</section>
+
+<section class="tgroup" data-sheet="10" aria-labelledby="tg10">
+<h2 class="tgroup-h" id="tg10">Листок 10. Бинарные отношения</h2>
+
+<article class="tcard" id="card-t-rel" data-t="t-rel">
+<h3 class="tcard-h">Бинарные отношения и композиция</h3>
+<p class="src">Лекция 4, определение 4.3; лекция 10, § 10.1, определение 10.3</p>
+<div class="quote"><div class="q-label">Из конспекта</div>
+<p>Определение 4.3: «Бинарное отношение \(R\) на множествах \(A, B\) — это подмножество декартова произведения \(A\times B\)». Вместо \((x,y)\in R\) пишут \(xRy\).</p>
+<p>Определение 10.3: «Пусть \(R_1\) — бинарное отношение на множествах \(A\) и \(B\), \(R_2\) — бинарное отношение на множествах \(B\) и \(C\). Композиция отношений \(R_2\circ R_1\) определяется так: \[R_2\circ R_1=\{(a,c)\mid a\in A,\ c\in C,\ \exists b\in B:\ (a,b)\in R_1\wedge(b,c)\in R_2\}.\]» «Обратите внимание на порядок отношений при записи композиции. Как и для функций, пишем их справа налево».</p>
+</div>
+<figure class="fig"><svg viewBox="0 0 380 150" role="img" aria-label="Композиция R∘S: сначала шаг по S, потом по R">
+<defs>
+<marker id="mk-r1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="mk-acc"/></marker>
+<marker id="mk-r2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="mk-ink"/></marker>
+<marker id="mk-r3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="mk-muted"/></marker>
+</defs>
+<line x1="67" y1="60" x2="171" y2="60" class="arr-acc" marker-end="url(#mk-r1)"/>
+<line x1="207" y1="60" x2="311" y2="60" class="arr" marker-end="url(#mk-r2)"/>
+<path d="M 58 76 Q 190 140 322 76" class="arr-dash" marker-end="url(#mk-r3)"/>
+<g class="node"><circle cx="50" cy="60" r="16"/><text x="50" y="61" class="v">a</text></g>
+<g class="node"><circle cx="190" cy="60" r="16"/><text x="190" y="61" class="v">b</text></g>
+<g class="node"><circle cx="330" cy="60" r="16"/><text x="330" y="61" class="v">c</text></g>
+<text x="120" y="42" class="lab acc">S</text><text x="260" y="42" class="lab">R</text>
+<text x="190" y="128" class="lab muted">R ∘ S</text>
+</svg><figcaption>\((a,c)\in R\circ S\): есть \(b\), такое что \((a,b)\in S\) и \((b,c)\in R\). Сначала правое отношение.</figcaption></figure>
+<div class="ex"><div class="ex-label">Пример</div>
+<p class="ex-q">\(A=\{1,2,3\}\), \(R_1=\{(1,2),(2,3)\}\), \(R_2=\{(2,2),(3,1)\}\).</p>
+<ol class="ex-steps">
+<li>\(R_2\circ R_1\): \((1,2)\in R_1,\ (2,2)\in R_2\Rightarrow(1,2)\); \((2,3)\in R_1,\ (3,1)\in R_2\Rightarrow(2,1)\). <span class="res">\(R_2\circ R_1=\{(1,2),(2,1)\}\)</span></li>
+<li>\(R_1\circ R_2\): \((2,2)\in R_2,\ (2,3)\in R_1\Rightarrow(2,3)\); \((3,1)\in R_2,\ (1,2)\in R_1\Rightarrow(3,2)\). <span class="res">\(R_1\circ R_2=\{(2,3),(3,2)\}\)</span></li>
+<li>Результаты разные: композиция не коммутативна.</li>
+</ol></div>
+<p class="tnote">В матрицах (§ 10.4): матрица \(S\circ R\) — это \(M_R\cdot M_S\), где числа больше 1 заменены на 1.</p>
+<div class="trap"><b>Ловушка.</b> В \(R\circ S\) сначала применяется \(S\), потом \(R\). Перепутаешь порядок — в контрпримере получится другое отношение.</div>
+<div class="used" data-used="t-rel"></div>
+</article>
+
+<article class="tcard" id="card-t-props" data-t="t-props">
+<h3 class="tcard-h">Свойства отношений на одном множестве</h3>
+<p class="src">Лекция 10, определение 10.6, утверждение 10.7, примеры 10.8–10.10, § 10.3</p>
+<div class="quote"><div class="q-label">Из конспекта</div>
+<p>«\(R\) называется <b>рефлексивным</b>, если для любого \(x\in A\) выполнено \((x,x)\in R\). Иными словами, \(\mathrm{id}_A\subseteq R\).</p>
+<p>\(R\) называется <b>антирефлексивным</b>, если для любого \(x\in A\) выполнено \((x,x)\notin R\). Иными словами, \(\mathrm{id}_A\cap R=\varnothing\).</p>
+<p>\(R\) называется <b>симметричным</b>, если для любых \(x,y\in A\) из \((x,y)\in R\) следует \((y,x)\in R\). Иными словами, \(R^{-1}=R\).</p>
+<p>\(R\) называется <b>антисимметричным</b>, если для любых \(x,y\in A\) из \((x,y)\in R\) и \((y,x)\in R\) следует \(x=y\). Иными словами, \(R^{-1}\cap R\subseteq\mathrm{id}_A\).</p>
+<p>\(R\) называется <b>транзитивным</b>, если для любых \(x,y,z\in A\) из \((x,y)\in R\) и \((y,z)\in R\) следует \((x,z)\in R\)».</p>
+<p>Здесь \(\mathrm{id}_A=\{(x,x)\mid x\in A\}\). Утверждение 10.7: \(R\) транзитивно тогда и только тогда, когда \(R\circ R\subseteq R\).</p>
+</div>
+<h4>В графе отношения (§ 10.3)</h4>
+<ul class="how">
+<li>рефлексивное — у каждой вершины петля; антирефлексивное — ни у одной вершины нет петли;</li>
+<li>симметричное — у каждой стрелочки есть противоположно направленная; антисимметричное — нет противоположно направленных стрелочек;</li>
+<li>транзитивное — для любой пары стрелочек \((x,y)\) и \((y,z)\) есть замыкающая стрелочка \((x,z)\).</li>
+</ul>
+<h4>Как показать, что свойство не выполнено</h4>
+<p>Отрицание «для любого» — «существует» (лекция 2, § 2.4), поэтому нужен один конкретный свидетель:</p>
+<ul class="how">
+<li>не рефлексивно: есть \(x\) с \((x,x)\notin R\);</li>
+<li>не антирефлексивно: есть \(x\) с \((x,x)\in R\);</li>
+<li>не симметрично: есть \((x,y)\in R\), но \((y,x)\notin R\);</li>
+<li>не антисимметрично: есть \(x\ne y\) с \((x,y)\in R\) и \((y,x)\in R\);</li>
+<li>не транзитивно: есть \((x,y),(y,z)\in R\), но \((x,z)\notin R\).</li>
+</ul>
+<div class="ex"><div class="ex-label">Пример</div>
+<p class="ex-q">\(A=\{1,2,3\}\), \(R=\{(1,1),(1,2),(2,1)\}\).</p>
+<figure class="fig small"><svg viewBox="0 0 360 140" role="img" aria-label="Граф отношения: петля у 1, стрелочки 1→2 и 2→1, вершина 3 без стрелочек">
+<defs><marker id="mk-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="mk-ink"/></marker></defs>
+<path d="M 62 82 C 36 30, 104 30, 78 82" class="arr" marker-end="url(#mk-p)"/>
+<path d="M 86 88 Q 130 64 174 88" class="arr" marker-end="url(#mk-p)"/>
+<path d="M 174 102 Q 130 126 86 102" class="arr" marker-end="url(#mk-p)"/>
+<g class="node"><circle cx="70" cy="95" r="15"/><text x="70" y="96">1</text></g>
+<g class="node"><circle cx="190" cy="95" r="15"/><text x="190" y="96">2</text></g>
+<g class="node"><circle cx="310" cy="95" r="15"/><text x="310" y="96">3</text></g>
+</svg></figure>
+<ol class="ex-steps">
+<li>Рефлексивно? Нет: \((2,2)\notin R\).</li>
+<li>Антирефлексивно? Нет: \((1,1)\in R\).</li>
+<li>Симметрично? Да: \((1,2)\) и \((2,1)\) обе в \(R\), петля \((1,1)\) симметрична сама себе.</li>
+<li>Антисимметрично? Нет: \((1,2),(2,1)\in R\) и \(1\ne2\).</li>
+<li>Транзитивно? Нет: \((2,1),(1,2)\in R\), а \((2,2)\notin R\).</li>
+</ol></div>
+<div class="trap"><b>Ловушка.</b> «Не рефлексивно» и «антирефлексивно» — разные вещи, как и «не симметрично» и «антисимметрично». Пример 10.9: отношение бывает и симметричным, и антисимметричным сразу — ровно когда \(R\subseteq\mathrm{id}_A\).</div>
+<p class="tnote">Пример 10.10: пустое отношение транзитивно, и любое отношение из одной пары тоже транзитивно.</p>
+<div class="used" data-used="t-props"></div>
+</article>
+
+<article class="tcard" id="card-t-func" data-t="t-func">
+<h3 class="tcard-h">Функция и тотальная функция</h3>
+<p class="src">Лекция 4, определения 4.5 и 4.8; лекция 10, § 10.4</p>
+<div class="quote"><div class="q-label">Из конспекта</div>
+<p>Определение 4.5: «Функцией \(f\) из множества \(A\) в множество \(B\) будем называть такое бинарное отношение \(f\subseteq A\times B\), что для каждого \(a\in A\) есть не более одной пары \((a,b)\in f\)».</p>
+<p>Определение 4.8: «Область определения \(\mathrm{Dom}\,f\) функции из \(A\) в \(B\) — это множество тех \(a\), для которых существует такой \(b\), что \((a,b)\in f\). … Если \(\mathrm{Dom}(f)=A\), то функция называется тотальной (или всюду определённой — это синонимы)».</p>
+<p>§ 10.4: «У матрицы отношения, являющегося тотальной функцией, в каждой строке будет стоять ровно одна единица».</p>
+</div>
+<p>Итого: тотальная функция на \(A\) — у каждого \(a\in A\) ровно одна пара \((a,b)\). В графе из каждой вершины выходит ровно одна стрелочка; петля тоже считается: \((x,x)\in f\) значит \(f(x)=x\).</p>
+<div class="ex"><div class="ex-label">Пример на \(A=\{1,2,3\}\)</div>
+<ol class="ex-steps">
+<li>\(\{(1,2),(2,2),(3,1)\}\) — тотальная функция: у каждого аргумента ровно одно значение.</li>
+<li>\(\{(1,2),(1,3)\}\) — не функция: у 1 два значения.</li>
+<li>\(\{(1,2)\}\) — функция, но не тотальная: для 2 и 3 значения нет.</li>
+</ol></div>
+<div class="used" data-used="t-func"></div>
+</article>
+
+<article class="tcard" id="card-t-proof" data-t="t-proof">
+<h3 class="tcard-h">Доказать включение или опровергнуть «для любых»</h3>
+<p class="src">Лекция 1, § 1.3; лекция 2, § 2.4–2.5</p>
+<div class="quote"><div class="q-label">Из конспекта</div>
+<p>«Множество \(A\) является подмножеством множества \(B\), если каждый элемент множества \(A\) принадлежит множеству \(B\) (обозначение \(A\subseteq B\))».</p>
+<p>Отрицание кванторов: \(\neg\forall x\,A(x)\equiv\exists x\,\neg A(x)\), \(\neg\exists x\,A(x)\equiv\forall x\,\neg A(x)\).</p>
+<p>Доказательство от противного: «для доказательства \(A\) мы выводим из отрицания \(\neg A\) противоречие».</p>
+</div>
+<h4>Шаблон доказательства включения</h4>
+<ol class="how">
+<li>Берём произвольную пару \((a,c)\) из левой части.</li>
+<li>Расписываем по определению (композиции, пересечения…): «найдётся \(b\), такое что…».</li>
+<li>Получаем, что \((a,c)\) лежит в правой части.</li>
+<li>Пара была произвольной — значит, левая часть \(\subseteq\) правой.</li>
+</ol>
+<div class="ex"><div class="ex-label">Пример: если \(R\) и \(S\) симметричны, то \(R\cap S\) симметрично</div>
+<ol class="ex-steps">
+<li>Возьмём произвольную \((x,y)\in R\cap S\): тогда \((x,y)\in R\) и \((x,y)\in S\).</li>
+<li>\(R\) симметрично \(\Rightarrow(y,x)\in R\); \(S\) симметрично \(\Rightarrow(y,x)\in S\).</li>
+<li>Значит, <span class="res">\((y,x)\in R\cap S\)</span></li>
+</ol></div>
+<h4>Шаблон контрпримера</h4>
+<ol class="how">
+<li>Конкретное множество \(A\) и конкретные отношения — списком пар.</li>
+<li>Вычисляем обе части.</li>
+<li>Показываем конкретную пару, которая нарушает утверждение.</li>
+</ol>
+<div class="ex"><div class="ex-label">Пример: композиция симметричных отношений не обязательно симметрична</div>
+<ol class="ex-steps">
+<li>\(A=\{1,2,3\}\), \(R=\{(1,2),(2,1)\}\), \(S=\{(2,3),(3,2)\}\) — оба симметричны.</li>
+<li>\((3,2)\in S,\ (2,1)\in R\Rightarrow\) <span class="res">\((3,1)\in R\circ S\)</span></li>
+<li>Для \((1,3)\in R\circ S\) нужна пара \((1,b)\in S\) — таких нет, поэтому \((1,3)\notin R\circ S\): композиция не симметрична.</li>
+</ol></div>
+<div class="used" data-used="t-proof"></div>
+</article>
+</section>
+
+<section class="tgroup" data-sheet="11" aria-labelledby="tg11">
+<h2 class="tgroup-h" id="tg11">Листок 11. Эквивалентность и графы</h2>
+
+<article class="tcard" id="card-t-equiv" data-t="t-equiv">
+<h3 class="tcard-h">Отношение эквивалентности и классы</h3>
+<p class="src">Лекция 11, определение 11.1, теорема 11.7</p>
+<div class="quote"><div class="q-label">Из конспекта</div>
+<p>Определение 11.1: «Бинарное отношение \(R\) на множестве \(A\) называют отношением эквивалентности, если оно одновременно рефлексивно (\(xRx\) для всех \(x\in A\)), симметрично (если \(xRy\), то \(yRx\) для всех \(x,y\in A\)) и транзитивно (если \(xRy\) и \(yRz\), то \(xRz\) для всех \(x,y,z\in A\))».</p>
+<p>Теорема 11.7: «Любое отношение \(R\), являющееся отношением эквивалентности на множестве \(A\), делит \(A\) на классы эквивалентности — непересекающиеся подмножества множества \(A\), при этом любые два элемента одного класса находятся в отношении \(R\), а любые два элемента разных классов не находятся в отношении \(R\)».</p>
+<p>Из доказательства: класс \(C(x)=\{y : xRy\}\); \(x\in C(x)\); классы \(C(x)\) и \(C(y)\) либо не пересекаются, либо совпадают; \(C(x)=C(y)\) тогда и только тогда, когда \(xRy\).</p>
+</div>
+<h4>Что удобно брать в доказательствах</h4>
+<ul class="how">
+<li>Если \(x\) лежит в классе \(C\) отношения \(R\) и \((x,y)\in R\), то \(y\in C\).</li>
+<li>Если \(x\in C\), а \(y\notin C\), то \((x,y)\notin R\).</li>
+</ul>
+<div class="ex"><div class="ex-label">Пример</div>
+<p class="ex-q">\(A=\{1,\ldots,6\}\), \(xRy\) — «одинаковый остаток при делении на 3».</p>
+<ol class="ex-steps"><li>Классы: <span class="res">\(\{1,4\},\ \{2,5\},\ \{3,6\}\)</span></li></ol></div>
+<div class="alt"><b>Объединение эквивалентностей — не всегда эквивалентность.</b> \(A=\{1,2,3\}\): у \(E_1\) классы \(\{1,2\},\{3\}\), у \(E_2\) классы \(\{1\},\{2,3\}\). В \(E_1\cup E_2\) есть \((1,2)\) и \((2,3)\), но нет \((1,3)\) — транзитивность нарушена. Поэтому в Д11.1 условие «\(E_1\cup E_2\) — эквивалентность» существенно.</div>
+<div class="used" data-used="t-equiv"></div>
+</article>
+
+<article class="tcard" id="card-t-graph-deg" data-t="t-graph-deg">
+<h3 class="tcard-h">Графы: степени и сумма степеней</h3>
+<p class="src">Лекция 11, определение 11.8, § 11.3, теорема 11.10, пример 11.11, лемма 11.13</p>
+<div class="quote"><div class="q-label">Из конспекта</div>
+<p>Определение 11.8: «Простой неориентированный граф — это конечное множество вершин \(V\) и множество рёбер \(E\). Рёбрами являются 2-элементные подмножества множества \(V\)». Поэтому кратных рёбер и петель нет.</p>
+<p>«Количество соседей вершины \(v\) (оно же количество инцидентных её рёбер) называется степенью вершины, обозначать будем \(d(v)\)».</p>
+<p>Теорема 11.10: «Сумма степеней всех вершин графа равна удвоенному числу его рёбер»: \(\sum_v d(v)=2|E|\).</p>
+<p>Лемма 11.13 (о рукопожатиях): «В любом графе количество вершин с нечётными степенями чётно».</p>
+<p>Пример 11.11: в полном графе \(K_n\) рёбер \(\dfrac{n(n-1)}{2}\).</p>
+</div>
+<p>Рёбра — 2-элементные подмножества \(V\), поэтому в любом графе с \(n\) вершинами \(|E|\le C_n^2=\dfrac{n(n-1)}{2}\).</p>
+<figure class="fig small"><svg viewBox="0 0 320 200" role="img" aria-label="Граф на четырёх вершинах со степенями 3, 2, 3, 2">
+<line x1="70" y1="40" x2="250" y2="40" class="edge"/>
+<line x1="250" y1="40" x2="250" y2="160" class="edge"/>
+<line x1="250" y1="160" x2="70" y2="160" class="edge"/>
+<line x1="70" y1="160" x2="70" y2="40" class="edge"/>
+<line x1="70" y1="40" x2="250" y2="160" class="edge"/>
+<g class="node"><circle cx="70" cy="40" r="15"/><text x="70" y="41" class="v">a</text></g>
+<g class="node"><circle cx="250" cy="40" r="15"/><text x="250" y="41" class="v">b</text></g>
+<g class="node"><circle cx="250" cy="160" r="15"/><text x="250" y="161" class="v">c</text></g>
+<g class="node"><circle cx="70" cy="160" r="15"/><text x="70" y="161" class="v">d</text></g>
+<text x="36" y="40" class="deg">3</text><text x="284" y="40" class="deg">2</text><text x="284" y="160" class="deg">3</text><text x="36" y="160" class="deg">2</text>
+</svg><figcaption>Рядом с вершинами — их степени.</figcaption></figure>
+<div class="ex"><div class="ex-label">Пример</div>
+<ol class="ex-steps">
+<li>Сумма степеней: <span class="res">\(3+2+3+2=10\)</span></li>
+<li>Рёбер: <span class="res">\(\dfrac{10}{2}=5\)</span> — на рисунке их и правда 5.</li>
+</ol></div>
+<div class="trap"><b>Задачи «найдите наименьшее».</b> Полный ответ из двух частей: оценка — почему меньше нельзя, и пример — граф, на котором значение достигается. Без примера ответ не обоснован.</div>
+<div class="used" data-used="t-graph-deg"></div>
+</article>
+
+<article class="tcard" id="card-t-connect" data-t="t-connect">
+<h3 class="tcard-h">Связность и компоненты связности</h3>
+<p class="src">Лекция 11, § 11.4, лемма 11.17, определение 11.18</p>
+<div class="quote"><div class="q-label">Из конспекта</div>
+<p>«Путь по графу — это такая последовательность вершин \(v_0,v_1,v_2,\ldots,v_t\), в которой стоящие рядом члены … соединены ребром». «Вершины \(v\) и \(w\) называются связанными, если существует путь с началом в \(v\) и концом \(w\). Граф называется связным, если любые две его вершины связаны».</p>
+<p>Лемма 11.17: отношение достижимости рефлексивно, симметрично и транзитивно — это отношение эквивалентности.</p>
+<p>Определение 11.18: «Компоненты связности графа — классы эквивалентности отношения достижимости для этого графа».</p>
+</div>
+<h4>Как найти число компонент</h4>
+<ol class="how">
+<li>Находим величину, которая не меняется вдоль любого ребра (инвариант). Вершины с разными значениями — в разных компонентах.</li>
+<li>Доказываем, что вершины с одинаковым значением связаны: строим путь.</li>
+<li>Компонент столько, сколько значений принимает инвариант.</li>
+</ol>
+<figure class="fig small"><svg viewBox="0 0 380 150" role="img" aria-label="Две цепочки: 1-3-5-7-9 и 2-4-6-8-10">
+<line x1="50" y1="40" x2="330" y2="40" class="edge"/>
+<line x1="50" y1="110" x2="330" y2="110" class="edge"/>
+<g class="node"><circle cx="50" cy="40" r="16"/><text x="50" y="41">1</text></g>
+<g class="node"><circle cx="120" cy="40" r="16"/><text x="120" y="41">3</text></g>
+<g class="node"><circle cx="190" cy="40" r="16"/><text x="190" y="41">5</text></g>
+<g class="node"><circle cx="260" cy="40" r="16"/><text x="260" y="41">7</text></g>
+<g class="node"><circle cx="330" cy="40" r="16"/><text x="330" y="41">9</text></g>
+<g class="node"><circle cx="50" cy="110" r="16"/><text x="50" y="111">2</text></g>
+<g class="node"><circle cx="120" cy="110" r="16"/><text x="120" y="111">4</text></g>
+<g class="node"><circle cx="190" cy="110" r="16"/><text x="190" y="111">6</text></g>
+<g class="node"><circle cx="260" cy="110" r="16"/><text x="260" y="111">8</text></g>
+<g class="node"><circle cx="330" cy="110" r="16"/><text x="330" y="111">10</text></g>
+</svg></figure>
+<div class="ex"><div class="ex-label">Пример</div>
+<p class="ex-q">Вершины — числа \(1,\ldots,10\), ребро между числами, которые отличаются ровно на 2.</p>
+<ol class="ex-steps">
+<li>Ребро соединяет числа одной чётности — чётность и есть инвариант. Чётные и нечётные числа лежат в разных компонентах.</li>
+<li>Пути \(1-3-5-7-9\) и \(2-4-6-8-10\): внутри каждой чётности все связаны.</li>
+<li>Компонент: <span class="res">\(2\)</span></li>
+</ol></div>
+<div class="trap"><b>Ловушка.</b> Одного инварианта мало: без шага 2 (пути) не доказано, что компонент не больше.</div>
+<div class="used" data-used="t-connect"></div>
+</article>
+
+<article class="tcard" id="card-t-double" data-t="t-double">
+<h3 class="tcard-h">Двойной подсчёт</h3>
+<p class="src">Лекция 11, доказательство теоремы 11.10; учебник DM-HSE-Draft, лекция 2; сайт d1-d57, блок «Двойной счёт»</p>
+<div class="quote"><div class="q-label">Из конспекта</div>
+<p>«Применим метод двойного подсчёта. … если посчитать сумму элементов матрицы по строкам, то получится такое же число, как и при суммировании элементов матрицы по столбцам».</p>
+</div>
+<p>Идея: одно и то же множество (пар, рёбер, единиц в таблице) считаем двумя способами и приравниваем.</p>
+<div class="ex"><div class="ex-label">Пример из учебника</div>
+<p class="ex-q">Каждый мальчик поздравил двух девочек, каждая девочка получила поздравления от трёх мальчиков. Мальчиков \(m\), девочек \(d\).</p>
+<ol class="ex-steps">
+<li>Поздравления, считая по мальчикам: \(2m\). По девочкам: \(3d\).</li>
+<li>Это одно и то же множество: <span class="res">\(2m=3d\)</span></li>
+<li>Например, если девочек 4: поздравлений <span class="res">\(3\cdot4=12\)</span>, мальчиков <span class="res">\(\dfrac{12}{2}=6\)</span></li>
+</ol></div>
+<p class="tnote">Знакомства — это рёбра графа: знакомство взаимно, поэтому граф неориентированный. Основные инструменты — двойной подсчёт рёбер между двумя группами вершин и лемма о рукопожатиях внутри группы. На сайте d1-d57 то же самое называется соответствием «\(m\) к \(n\)».</p>
+<div class="trap"><b>Ловушка.</b> В решении оговори, что знакомство взаимно, — иначе граф получается ориентированным.</div>
+<div class="used" data-used="t-double"></div>
+</article>
+</section>
+</div>
+
+  </section>
+  <section id="view-progress" class="view" hidden></section>
+</main>
+<footer class="foot"><div class="wrap">Дискра · ДЗ 8–11 · определения — по конспекту лекций курса (версия от 26 ноября 2026)<br>Автор: Максим Носков · <a href="https://t.me/Golodnievok" target="_blank" rel="noopener">TG: @Golodnievok</a></div></footer>
+<script>
+(function () {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
+/* ===== Листки и задачи ===== */
+const SHEETS = [
+  { n: 8,  id: 'sheet-8',  title: 'Листок 8',  topic: 'Перестановки, хоровод, включения и исключения', probs: ['p-8-1', 'p-8-2', 'p-8-3', 'p-8-4'] },
+  { n: 9,  id: 'sheet-9',  title: 'Листок 9',  topic: 'Разбиения на пары, шары и перегородки', probs: ['p-9-1a', 'p-9-1b', 'p-9-2', 'p-9-3', 'p-9-4'] },
+  { n: 10, id: 'sheet-10', title: 'Листок 10', topic: 'Бинарные отношения', probs: ['p-10-1a', 'p-10-1b', 'p-10-2', 'p-10-3', 'p-10-4'] },
+  { n: 11, id: 'sheet-11', title: 'Листок 11', topic: 'Эквивалентность и графы', probs: ['p-11-1', 'p-11-2', 'p-11-3', 'p-11-4'] }
+];
+const ORDER = SHEETS.flatMap(s => s.probs);
+const P = {};
+const def = (id, sheet, code, short, theory, statement, part) => { P[id] = { id, sheet, code, short, theory, statement, part }; };
+const ANS = 'Ответом должно быть число в десятичной записи.';
+const NOTE2 = '<p class="note">Примечание. В этой задаче правильный и обоснованный ответ на каждый из пунктов даёт 2 балла в общую оценку за задачу (максимум 4 балла).</p>';
+
+def('p-8-1', 8, 'Д8.1', 'Хоровод мальчиков и девочек', ['t-circle', 't-perm', 't-sum-prod'],
+  `<p>5 мальчиков и 5 девочек хотят встать в хоровод, чтобы мальчики и девочки чередовались. Сколькими способами они могут это сделать? ${ANS}</p>`);
+def('p-8-2', 8, 'Д8.2', 'Чётных и нечётных цифр поровну', ['t-comb', 't-sum-prod'],
+  `<p>Сколько существует 6-значных чисел, в которых чётных и нечётных цифр поровну? ${ANS}</p>`);
+def('p-8-3', 8, 'Д8.3', 'Туристы и три языка', ['t-ie'],
+  `<p>В группе 40 туристов. Из них 20 человек знают английский язык, 15 — французский, 11 — испанский. Английский и французский знают 7 человек, английский и испанский — 5, французский и испанский — 3. Двое туристов знают все три языка. Сколько человек в группе не знает ни одного из этих языков? ${ANS}</p>`);
+def('p-8-4', 8, 'Д8.4', 'Закраска таблицы 3\u00a0×\u00a03', ['t-ie', 't-comb'],
+  String.raw`<p>Сколькими способами можно закрасить пронумерованные клетки таблицы \(3\times3\) так, чтобы закрашенные клетки содержали хотя бы одну из крайних линий (линия — это строка или столбец)? ` + ANS + '</p>');
+
+const ST_91 = `<p class="part" data-part="а"><b>а)</b> В шкафу лежат 12 разных носков. Сколькими способами можно разбить их на 6 пар?</p>
+<p class="part" data-part="б"><b>б)</b> В шкафу лежат 5 красных, 5 синих, 1 жёлтый и 1 зелёный носок. Сколькими способами можно разбить их на 6 пар?</p>
+<p>В обоих пунктах носки одного цвета не отличаются. Порядок пар неважен. ${ANS}</p>${NOTE2}`;
+def('p-9-1a', 9, 'Д9.1а', '12 разных носков на пары', ['t-pairs', 't-perm'], ST_91, 'а');
+def('p-9-1b', 9, 'Д9.1б', 'Носки четырёх цветов на пары', ['t-pairs', 't-sum-prod'], ST_91, 'б');
+def('p-9-2', 9, 'Д9.2', 'Букет из 51 розы', ['t-multiset', 't-bounds', 't-ie'],
+  `<p>В цветочном магазине есть 30 белых, 40 розовых и 50 красных роз. Мужчина хочет подарить своей девушке букет из 51 розы. Сколькими способами он может это сделать? (Розы одного цвета одинаковые.) ${ANS}</p>`);
+def('p-9-3', 9, 'Д9.3', 'Слова длины 12 с подсловом 1100', ['t-ie', 't-comb'],
+  `<p>Сколько двоичных слов длины 12 содержат подслово 1100? Подслово — это последовательность стоящих подряд символов. ${ANS}</p>`);
+def('p-9-4', 9, 'Д9.4', '20 шариков в 5 коробок', ['t-multiset', 't-bounds', 't-ie'],
+  `<p>Дано 5 коробок, занумерованных числами от 1 до 5. Сколькими способами можно разложить по этим коробкам 20 одинаковых шариков так, чтобы число шариков в каждой коробке было не меньше её номера и не больше утроенного номера?</p>`);
+
+const ST_101 = String.raw`<p class="part" data-part="а"><b>а)</b> Верно ли, что композиция рефлексивных отношений на множестве \(A\) рефлексивна?</p>
+<p class="part" data-part="б"><b>б)</b> Верно ли, что композиция антирефлексивных отношений на множестве \(A\) антирефлексивна?</p>` + NOTE2;
+def('p-10-1a', 10, 'Д10.1а', 'Композиция рефлексивных', ['t-rel', 't-props', 't-proof'], ST_101, 'а');
+def('p-10-1b', 10, 'Д10.1б', 'Композиция антирефлексивных', ['t-rel', 't-props', 't-proof'], ST_101, 'б');
+def('p-10-2', 10, 'Д10.2', 'Композиция и пересечение', ['t-rel', 't-proof'],
+  String.raw`<p>\(R, S, T\) — бинарные отношения на множестве \(A\). Если заменить в утверждении \[R\circ(S\cap T)\ \ ?\ \ (R\circ S)\cap(R\circ T)\] знак ? на один из знаков сравнения \(\subseteq\) или \(\supseteq\), получится утверждение. Какие из получившихся двух утверждений верны для любых \(R, S, T\)? Приведите доказательство или контрпример в каждом случае.</p>` + NOTE2);
+def('p-10-3', 10, 'Д10.3', 'Тотальная функция без свойств', ['t-props', 't-func'],
+  `<p>Приведите пример отношения, которое не является рефлексивным, антирефлексивным, симметричным, антисимметричным, транзитивным, но является тотальной функцией.</p>`);
+def('p-10-4', 10, 'Д10.4', 'Отношения на {1,\u00a02,\u00a03}', ['t-props', 't-sum-prod'],
+  String.raw`<p>Сколько существует антирефлексивных антисимметричных транзитивных отношений на множестве \(\{1,2,3\}\)?</p>`);
+
+def('p-11-1', 11, 'Д11.1', 'Классы двух эквивалентностей', ['t-equiv', 't-proof'],
+  String.raw`<p>Пусть \(A\) — непустое множество, \(E_1\) и \(E_2\) — такие отношения эквивалентности на \(A\), что \(E_1\cup E_2\) также является отношением эквивалентности, \(C_1\) — класс эквивалентности отношения \(E_1\), \(C_2\) — класс эквивалентности отношения \(E_2\). Докажите, что \(C_1\cap C_2=\varnothing\), или \(C_1\subseteq C_2\), или \(C_2\subseteq C_1\).</p>`);
+def('p-11-2', 11, 'Д11.2', 'Сумма степеней 26', ['t-graph-deg'],
+  `<p>Найдите наименьшее количество вершин в графе, сумма степеней вершин в котором равна 26.</p>`);
+def('p-11-3', 11, 'Д11.3', 'Компоненты графа слов', ['t-connect', 't-comb'],
+  String.raw`<p>Вершины графа \(G\) — слова длины 3 в алфавите \(\{0,1,2,3,4,5,6,7,8,9\}\), то есть последовательности десятичных цифр длины 3. Две вершины (два слова длины 3) соединены ребром в \(G\), если в одной из позиций цифры совпадают, а в двух других — различаются ровно на 1. Найдите количество компонент связности графа \(G\).</p>`);
+def('p-11-4', 11, 'Д11.4', 'Дети в лагере', ['t-double', 't-graph-deg'],
+  `<p>В лагерь приехали дети. У каждого из детей ровно 5 знакомых мальчиков и ровно 5 знакомых девочек. Докажите, что количество детей делится на 4.</p>`);
+
+/* ===== Помощники для решений ===== */
+function mini(filled, label) {
+  let s = `<span class="mini" role="img" aria-label="${label}">`;
+  for (let i = 1; i <= 9; i++) s += `<i class="${filled.includes(i) ? 'f' : ''}"></i>`;
+  return s + '</span>';
+}
+function numgrid() {
+  return `<span class="ngrid" role="img" aria-label="Клетки пронумерованы по строкам от 1 до 9">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => `<b>${i}</b>`).join('')}</span>`;
+}
+function pairgrid() {
+  let rows = '<tr><th></th><th>1</th><th>2</th><th>3</th></tr>';
+  for (let i = 1; i <= 3; i++) {
+    rows += `<tr><th>${i}</th>`;
+    for (let j = 1; j <= 3; j++) rows += i === j ? `<td class="x" title="(${i},${i}) — нельзя">×</td>` : `<td>(${i},${j})</td>`;
+    rows += '</tr>';
+  }
+  return `<table class="pgrid" aria-label="Пары из A×A; диагональ запрещена">${rows}</table>`;
+}
+const MK = id => `<marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="${id.endsWith('a') ? 'mk-acc' : 'mk-ink'}"/></marker>`;
+const FIG_101B = String.raw`<figure class="fig small"><svg viewBox="0 0 260 125" role="img" aria-label="Стрелочки a→c и c→a, петля у a пунктиром">
+<defs>${MK('m101')}${MK('m101a')}</defs>
+<path d="M 52 62 C 28 18, 92 18, 68 62" class="arr-dash acc" marker-end="url(#m101a)"/>
+<path d="M 74 67 Q 130 38 186 67" class="arr" marker-end="url(#m101)"/>
+<path d="M 186 83 Q 130 112 74 83" class="arr" marker-end="url(#m101)"/>
+<g class="node"><circle cx="60" cy="75" r="15"/><text x="60" y="76" class="v">a</text></g>
+<g class="node"><circle cx="200" cy="75" r="15"/><text x="200" y="76" class="v">c</text></g>
+<text x="130" y="40" class="lab">R</text><text x="130" y="113" class="lab">T</text><text x="60" y="12" class="lab acc">T∘R</text>
+</svg><figcaption>Путь \(a\to c\) по \(R\), затем \(c\to a\) по \(T\) даёт \((a,a)\in T\circ R\).</figcaption></figure>`;
+const FIG_102 = String.raw`<figure class="fig small"><svg viewBox="0 0 300 150" role="img" aria-label="a→c по S, a→d по T, c→b и d→b по R">
+<defs>${MK('m102')}</defs>
+<line x1="54" y1="69" x2="136" y2="36" class="arr" marker-end="url(#m102)"/>
+<line x1="54" y1="81" x2="136" y2="114" class="arr" marker-end="url(#m102)"/>
+<line x1="164" y1="36" x2="246" y2="69" class="arr" marker-end="url(#m102)"/>
+<line x1="164" y1="114" x2="246" y2="81" class="arr" marker-end="url(#m102)"/>
+<g class="node"><circle cx="40" cy="75" r="15"/><text x="40" y="76" class="v">a</text></g>
+<g class="node"><circle cx="150" cy="30" r="15"/><text x="150" y="31" class="v">c</text></g>
+<g class="node"><circle cx="150" cy="120" r="15"/><text x="150" y="121" class="v">d</text></g>
+<g class="node"><circle cx="260" cy="75" r="15"/><text x="260" y="76" class="v">b</text></g>
+<text x="86" y="38" class="lab acc">S</text><text x="86" y="114" class="lab acc">T</text><text x="214" y="38" class="lab">R</text><text x="214" y="114" class="lab">R</text>
+</svg><figcaption>\((a,b)\) получается и через \(c\), и через \(d\), но общего промежуточного элемента нет: \(S\cap T=\varnothing\).</figcaption></figure>`;
+const FIG_103 = String.raw`<figure class="fig small"><svg viewBox="0 0 340 175" role="img" aria-label="Граф: петля у a, d→a, b→c и c→b">
+<defs>${MK('m103')}</defs>
+<path d="M 52 62 C 28 18, 92 18, 68 62" class="arr" marker-end="url(#m103)"/>
+<line x1="60" y1="140" x2="60" y2="93" class="arr" marker-end="url(#m103)"/>
+<path d="M 204 102 Q 245 76 286 102" class="arr" marker-end="url(#m103)"/>
+<path d="M 286 118 Q 245 144 204 118" class="arr" marker-end="url(#m103)"/>
+<g class="node"><circle cx="60" cy="75" r="15"/><text x="60" y="76" class="v">a</text></g>
+<g class="node"><circle cx="60" cy="155" r="15"/><text x="60" y="156" class="v">d</text></g>
+<g class="node"><circle cx="190" cy="110" r="15"/><text x="190" y="111" class="v">b</text></g>
+<g class="node"><circle cx="300" cy="110" r="15"/><text x="300" y="111" class="v">c</text></g>
+</svg><figcaption>Из каждой вершины выходит ровно одна стрелочка — это тотальная функция.</figcaption></figure>`;
+
+/* ===== Решения =====
+   Листки 9 и 11 добавляются сюда тем же форматом:
+   { src, intro, steps: [{ t, b, res, check, q }], answer: { kind: 'number'|'choice'|'text', value, options, show } } */
+const SOL = {};
+const SRC8 = 'Твоё решение из ДЗ 8.';
+const SRC10 = 'Записано по доске с занятия 30 ноября.';
+
+SOL['p-8-1'] = {
+  src: SRC8,
+  intro: '<p>Сначала посчитаем шеренги, а потом перейдём к хороводам, как в задаче 9.2.</p>',
+  steps: [
+    { t: 'Шеренги с чередованием', q: 'Сколько шеренг?', check: '28800',
+      b: String.raw`<p>Шеренга начинается либо с мальчика, либо с девочки: \(2\) варианта. Если начало выбрано, то места мальчиков и места девочек определены. 5 мальчиков на свои 5 мест можно поставить \(5!=120\) способами, 5 девочек на свои места — тоже \(5!=120\) способами. По правилу произведения:</p>`,
+      res: String.raw`\(2\cdot5!\cdot5!=2\cdot120\cdot120=28800\) шеренг` },
+    { t: 'Переход к хороводам', q: 'Сколько хороводов?', check: '2880',
+      b: String.raw`<p>Если в шеренге соседи возьмутся за руки, а первый возьмётся за руку с последним, получится хоровод. Хоровод из 10 человек можно разорвать в 10 местах, и получатся 10 разных шеренг. Мальчики и девочки в хороводе чередуются, поэтому во всех этих 10 шеренгах они тоже чередуются. <span class="add">И наоборот: в шеренге из пункта 1 первый и последний — разного пола (места 1 и 10 разной чётности), поэтому хоровод из неё тоже чередуется.</span> Значит, каждому хороводу соответствуют ровно 10 шеренг из пункта 1, а по шеренге хоровод восстанавливается однозначно. Поэтому хороводов в 10 раз меньше:</p>`,
+      res: String.raw`\(\dfrac{28800}{10}=2880\)` }
+  ],
+  answer: { kind: 'number', value: '2880', show: String.raw`<p>\(2880\)</p>` }
+};
+
+SOL['p-8-2'] = {
+  src: SRC8,
+  intro: '<p>В числе 6 цифр, значит, чётных цифр 3 и нечётных 3. Чётных цифр 5 (0, 2, 4, 6, 8), нечётных тоже 5 (1, 3, 5, 7, 9).</p>',
+  steps: [
+    { t: 'Разрешим ноль в начале', q: 'Сколько строк?', check: '312500',
+      b: String.raw`<p>Посчитаем строки из 6 цифр, в которых 3 чётные и 3 нечётные цифры.</p><ul class="props"><li>выбираем, на каких 3 позициях из 6 стоят чётные цифры: \(C_6^3=20\) способов;</li><li>на каждую из 6 позиций ставим цифру нужной чётности: по 5 вариантов, всего \(5^6=15625\).</li></ul>`,
+      res: String.raw`\(C_6^3\cdot5^6=20\cdot15625=312500\)` },
+    { t: 'Вычтем строки с нулём в начале', q: 'Сколько таких строк?', check: '31250',
+      b: String.raw`<p>Такая строка не является 6-значным числом. Первая цифра 0 чётная, поэтому на остальных 5 позициях должно быть 2 чётные и 3 нечётные цифры.</p><ul class="props"><li>выбираем 2 позиции из 5 для чётных цифр: \(C_5^2=10\) способов;</li><li>на каждую из 5 позиций ставим цифру нужной чётности: \(5^5=3125\).</li></ul>`,
+      res: String.raw`\(C_5^2\cdot5^5=10\cdot3125=31250\)` },
+    { t: 'Ответ', q: 'Сколько чисел?', check: '281250',
+      b: '<p>Из всех строк вычитаем строки с нулём в начале:</p>',
+      res: String.raw`\(312500-31250=281250\)` }
+  ],
+  answer: { kind: 'number', value: '281250', show: String.raw`<p>\(281250\)</p>` }
+};
+
+SOL['p-8-3'] = {
+  src: SRC8,
+  intro: String.raw`<p>Пусть \(A\), \(F\), \(S\) — множества туристов, которые знают английский, французский и испанский соответственно. Хотя бы один язык знают туристы из \(A\cup F\cup S\). По формуле включений и исключений (теорема 8.3) \[|A\cup F\cup S|=|A|+|F|+|S|-|A\cap F|-|A\cap S|-|F\cap S|+|A\cap F\cap S|.\]</p>`,
+  steps: [
+    { t: 'Складываем знающих каждый язык', q: 'Сумма', check: '46',
+      b: String.raw`<p>\(20+15+11=46\). Кто знает два языка, посчитан дважды, кто знает три — трижды.</p>`, res: String.raw`\(46\)` },
+    { t: 'Вычитаем пересечения по два', q: 'Что осталось?', check: '31',
+      b: String.raw`<p>\(46-7-5-3=31\). Теперь знающие ровно два языка посчитаны по одному разу, а знающие все три — \(3-3=0\) раз.</p>`, res: String.raw`\(31\)` },
+    { t: 'Прибавляем знающих все три', q: 'Знают хотя бы один', check: '33',
+      b: String.raw`<p>\(31+2=33\).</p>`, res: String.raw`\(|A\cup F\cup S|=33\)` },
+    { t: 'Не знают ни одного языка', q: 'Сколько человек?', check: '7',
+      b: '<p>Ни одного языка не знают остальные:</p>', res: String.raw`\(40-33=7\)` }
+  ],
+  answer: { kind: 'number', value: '7', show: String.raw`<p>\(7\)</p>` }
+};
+
+SOL['p-8-4'] = {
+  src: SRC8,
+  intro: String.raw`<p>Пронумеруем клетки:</p>${numgrid()}<p>Раскраска — это выбор множества закрашенных клеток. Крайних линий 4: верхняя \(\{1,2,3\}\), нижняя \(\{7,8,9\}\), левая \(\{1,4,7\}\), правая \(\{3,6,9\}\). Обозначим через \(A_{\text{В}}, A_{\text{Н}}, A_{\text{Л}}, A_{\text{П}}\) множества раскрасок, в которых закрашены все клетки соответствующей линии. Нужно найти \(|A_{\text{В}}\cup A_{\text{Н}}\cup A_{\text{Л}}\cup A_{\text{П}}|\) по формуле включений и исключений (теорема 8.3).</p><p>Пересечение нескольких множеств — это раскраски, в которых закрашены все клетки всех выбранных линий. Эти клетки зафиксированы, а каждую из остальных клеток можно закрасить или нет, то есть 2 способами. Поэтому в каждом пересечении \(2^{\text{число свободных клеток}}\) раскрасок.</p>`,
+  steps: [
+    { t: 'Одна линия (4 слагаемых, знак +)', q: 'Сумма', check: '256',
+      b: `<p>Линия занимает 3 клетки, свободных 6. ${mini([1, 2, 3], 'Закрашена верхняя линия')}</p>`,
+      res: String.raw`\(4\cdot2^6=4\cdot64=256\)` },
+    { t: String.raw`Две линии (\(C_4^2=6\) слагаемых, знак −)`, q: 'Сумма', check: '80',
+      b: String.raw`<ul class="props"><li>две параллельные линии (верхняя и нижняя, левая и правая), 2 пары. Общих клеток нет, заняты 6 клеток, свободных 3: \(2\cdot2^3=16\) ${mini([1, 2, 3, 7, 8, 9], 'Верхняя и нижняя линии')}</li><li>строка и столбец, 4 пары. У них одна общая угловая клетка, заняты \(3+3-1=5\) клеток, свободных 4: \(4\cdot2^4=64\) ${mini([1, 2, 3, 4, 7], 'Верхняя и левая линии')}</li></ul>`,
+      res: String.raw`\(16+64=80\)` },
+    { t: String.raw`Три линии (\(C_4^3=4\) слагаемых, знак +)`, q: 'Сумма', check: '16',
+      b: String.raw`<p>Среди любых трёх линий две параллельные и одна поперёк. Заняты 7 клеток (все, кроме центральной 5 и одной клетки в середине стороны), свободных 2: ${mini([1, 2, 3, 4, 7, 8, 9], 'Верхняя, нижняя и левая линии')}</p>`,
+      res: String.raw`\(4\cdot2^2=16\)` },
+    { t: 'Все четыре линии (1 слагаемое, знак −)', q: 'Слагаемое', check: '2',
+      b: String.raw`<p>Заняты все клетки, кроме центральной, свободна 1 клетка: ${mini([1, 2, 3, 4, 6, 7, 8, 9], 'Все четыре крайние линии')}</p>`,
+      res: String.raw`\(2^1=2\)` },
+    { t: 'Ответ', q: 'Сколько раскрасок?', check: '190',
+      b: '<p>Собираем по формуле включений и исключений:</p>', res: String.raw`\(256-80+16-2=190\)` }
+  ],
+  answer: { kind: 'number', value: '190', show: String.raw`<p>\(190\)</p>` }
+};
+
+SOL['p-10-1a'] = {
+  src: SRC10,
+  intro: String.raw`<p>Пусть \(R\) и \(T\) — рефлексивные отношения на \(A\): для любого \(a\in A\) выполнено \((a,a)\in R\) и \((a,a)\in T\). Проверяем, что композиция \(T\circ R\) рефлексивна.</p>`,
+  steps: [
+    { t: 'Определение композиции',
+      b: String.raw`<p>По определению 10.3 \[(a,b)\in T\circ R\iff\exists c:\ (a,c)\in R,\ (c,b)\in T.\] Сначала шаг по \(R\), потом по \(T\) — композицию пишут справа налево.</p>` },
+    { t: String.raw`Берём произвольное \(a\in A\)`,
+      b: String.raw`<p>Возьмём \(c=a\). Так как \(R\) рефлексивно, \((a,a)\in R\); так как \(T\) рефлексивно, \((a,a)\in T\). По определению композиции:</p>`,
+      res: String.raw`\((a,a)\in T\circ R\)` },
+    { t: 'Вывод',
+      b: String.raw`<p>Элемент \(a\) был произвольным, значит, \((a,a)\in T\circ R\) для любого \(a\in A\): композиция рефлексивна.</p>` }
+  ],
+  answer: { kind: 'choice', options: ['Да', 'Нет'], value: 'Да', show: '<p><b>Да</b>, верно: композиция рефлексивных отношений рефлексивна.</p>' }
+};
+
+SOL['p-10-1b'] = {
+  src: SRC10,
+  intro: String.raw`<p>Пусть \(R\) и \(T\) антирефлексивны: для любого \(a\in A\) выполнено \((a,a)\notin R\) и \((a,a)\notin T\). Утверждение «\(T\circ R\) антирефлексивно» — это \(\forall a\in A:\ (a,a)\notin T\circ R\). Его отрицание: \(\exists a\in A:\ (a,a)\in T\circ R\). Ищем контрпример.</p>`,
+  steps: [
+    { t: String.raw`Что нужно для \((a,a)\in T\circ R\)`,
+      b: String.raw`<p>По определению композиции нужно \(c\in A\), такое что \((a,c)\in R\) и \((c,a)\in T\). Так как \(R\) и \(T\) антирефлексивны, \(c\ne a\): нужен второй элемент, через который можно сходить туда и обратно.</p>` },
+    { t: 'Контрпример',
+      b: String.raw`<p>\(A=\{a,c\}\), где \(a\ne c\) <span class="add">(например, \(a=1\), \(c=2\))</span>. Возьмём \(R=T=\{(a,c),(c,a)\}\). Пар вида \((x,x)\) в них нет — оба отношения антирефлексивны.</p>${FIG_101B}`,
+      res: String.raw`\(R=T=\{(a,c),(c,a)\}\)` },
+    { t: 'Проверяем композицию',
+      b: String.raw`<p>\((a,c)\in R\) и \((c,a)\in T\), значит, по определению композиции \((a,a)\in T\circ R\). Отношение \(T\circ R\) не антирефлексивно.</p>`,
+      res: String.raw`\((a,a)\in T\circ R\)` }
+  ],
+  answer: { kind: 'choice', options: ['Да', 'Нет'], value: 'Нет', show: String.raw`<p><b>Нет</b>, неверно. Контрпример: \(A=\{a,c\}\), \(R=T=\{(a,c),(c,a)\}\), а \((a,a)\in T\circ R\).</p>` }
+};
+
+SOL['p-10-2'] = {
+  src: SRC10,
+  intro: String.raw`<p>По определению 10.3 \((x,z)\in R\circ S\iff\exists y:\ (x,y)\in S,\ (y,z)\in R\): сначала \(S\), потом \(R\).</p>`,
+  steps: [
+    { t: String.raw`\(\subseteq\): берём пару из левой части`,
+      b: String.raw`<p>Пусть \((a,b)\in R\circ(S\cap T)\). Тогда \(\exists c:\ (a,c)\in S\cap T,\ (c,b)\in R\). Значит, \((a,c)\in S\) и \((a,c)\in T\).</p>` },
+    { t: String.raw`\(\subseteq\): получаем обе композиции`,
+      b: String.raw`<p>Из \((a,c)\in S\) и \((c,b)\in R\) следует \((a,b)\in R\circ S\). Из \((a,c)\in T\) и \((c,b)\in R\) следует \((a,b)\in R\circ T\).</p>`,
+      res: String.raw`\((a,b)\in(R\circ S)\cap(R\circ T)\)` },
+    { t: String.raw`\(\subseteq\): вывод`,
+      b: String.raw`<p>Пара \((a,b)\) была произвольной, поэтому включение верно для любых \(R,S,T\):</p>`,
+      res: String.raw`\(R\circ(S\cap T)\subseteq(R\circ S)\cap(R\circ T)\)` },
+    { t: String.raw`\(\supseteq\): почему доказательство не проходит`,
+      b: String.raw`<p>Если \((a,b)\in(R\circ S)\cap(R\circ T)\), то есть \(c\): \((a,c)\in S,\ (c,b)\in R\), и есть \(d\): \((a,d)\in T,\ (d,b)\in R\). Но \(c\) и \(d\) могут быть разными, а для \((a,b)\in R\circ(S\cap T)\) нужен один элемент \(c\), у которого и \((a,c)\in S\), и \((a,c)\in T\).</p>` },
+    { t: String.raw`\(\supseteq\): контрпример`,
+      b: String.raw`<p>\(A=\{a,b,c,d\}\)<span class="add">, все четыре элемента различны (в частности, \(c\ne d\))</span>.</p>${FIG_102}`,
+      res: String.raw`\(S=\{(a,c)\},\ T=\{(a,d)\},\ R=\{(c,b),(d,b)\}\)` },
+    { t: String.raw`\(\supseteq\): проверяем`,
+      b: String.raw`<p>\((a,c)\in S,\ (c,b)\in R\Rightarrow(a,b)\in R\circ S\). \((a,d)\in T,\ (d,b)\in R\Rightarrow(a,b)\in R\circ T\). Значит, \((a,b)\in(R\circ S)\cap(R\circ T)\).</p><p>Но \(S\cap T=\varnothing\) (пары \((a,c)\) и \((a,d)\) разные, так как \(c\ne d\)), поэтому \(R\circ(S\cap T)=\varnothing\).</p>`,
+      res: String.raw`\((a,b)\in(R\circ S)\cap(R\circ T)\), но \((a,b)\notin R\circ(S\cap T)\)` }
+  ],
+  answer: { kind: 'choice', options: ['Только ⊆', 'Только ⊇', 'Оба', 'Ни одно'], value: 'Только ⊆',
+    show: String.raw`<p>\(\subseteq\) — верно для любых \(R,S,T\) (шаги 1–3). \(\supseteq\) — неверно: при \(S=\{(a,c)\}\), \(T=\{(a,d)\}\), \(R=\{(c,b),(d,b)\}\) пара \((a,b)\) есть справа, но не слева.</p>` }
+};
+
+SOL['p-10-3'] = {
+  src: SRC10,
+  intro: String.raw`<p>Свойства (определение 10.6):</p><ol class="props"><li>рефлексивность: \(\forall a:\ (a,a)\in R\);</li><li>антирефлексивность: \(\forall a:\ (a,a)\notin R\);</li><li>симметричность: \(\forall a,b:\ (a,b)\in R\Rightarrow(b,a)\in R\);</li><li>антисимметричность: \(\forall a,b:\ (a,b)\in R,\ (b,a)\in R\Rightarrow a=b\);</li><li>транзитивность: \(\forall a,b,c:\ (a,b)\in R,\ (b,c)\in R\Rightarrow(a,c)\in R\).</li></ol><p>Тотальная функция: \(\forall a\in A\ \exists!\,b\in A:\ (a,b)\in R\) — у каждого элемента ровно одна пара (определения 4.5 и 4.8).</p>`,
+  steps: [
+    { t: 'Что должно нарушаться',
+      b: String.raw`<p>Отрицание «для любых» — «существует» (лекция 2, § 2.4). Нужно, чтобы:</p><ul class="props"><li>было \(x\) с \((x,x)\notin R\) — не рефлексивно;</li><li>было \(x\) с \((x,x)\in R\) — не антирефлексивно;</li><li>была \((x,y)\in R\), а \((y,x)\notin R\) — не симметрично;</li><li>были \(x\ne y\) с \((x,y)\in R\) и \((y,x)\in R\) — не антисимметрично;</li><li>были \((x,y),(y,z)\in R\), а \((x,z)\notin R\) — не транзитивно.</li></ul>` },
+    { t: 'Пример',
+      b: String.raw`<p>\(A=\{a,b,c,d\}\).</p>${FIG_103}<p><span class="add">На доске пара с \(d\) не дописана. Подходит любая \((d,x)\) с \(x\ne d\); пара \((d,d)\) не годится — с ней \(R\) станет симметричным.</span></p>`,
+      res: String.raw`\(R=\{(a,a),(b,c),(c,b),(d,a)\}\)` },
+    { t: 'Проверяем по пунктам',
+      b: String.raw`<ul class="props"><li>тотальная функция: \(a\mapsto a,\ b\mapsto c,\ c\mapsto b,\ d\mapsto a\) — у каждого элемента ровно одна пара;</li><li>не рефлексивно: \((b,b)\notin R\);</li><li>не антирефлексивно: \((a,a)\in R\);</li><li>не симметрично: \((d,a)\in R\), а \((a,d)\notin R\);</li><li>не антисимметрично: \((b,c),(c,b)\in R\) и \(b\ne c\);</li><li>не транзитивно: \((b,c),(c,b)\in R\), а \((b,b)\notin R\).</li></ul>` }
+  ],
+  answer: { kind: 'text', show: String.raw`<p>\(A=\{a,b,c,d\}\), \(R=\{(a,a),(b,c),(c,b),(d,a)\}\).</p>` }
+};
+
+SOL['p-10-4'] = {
+  src: SRC10,
+  intro: String.raw`<p>\(A=\{1,2,3\}\), \(R\subseteq A\times A\). Считаем по числу пар в \(R\).</p>`,
+  steps: [
+    { t: 'Антирефлексивность убирает диагональ',
+      b: String.raw`<p>Пары \((1,1),(2,2),(3,3)\) в \(R\) не входят. Остаются 6 пар:</p>${pairgrid()}` },
+    { t: 'Антисимметричность: не больше 3 пар',
+      b: String.raw`<p>Для каждого двухэлементного подмножества \(\{1,2\}\), \(\{1,3\}\), \(\{2,3\}\) в \(R\) не больше одной из пар \((x,y)\), \((y,x)\). Значит, в \(R\) не больше 3 пар. Какие подмножества задействованы: \(C_3^0+C_3^1+C_3^2+C_3^3=1+3+3+1\) вариантов — разбираем случаи 0, 1, 2 и 3 пары.</p>` },
+    { t: '0 пар', q: 'Сколько отношений?', check: '1',
+      b: String.raw`<p>\(R=\varnothing\). Пустое отношение транзитивно (пример 10.10).</p>`, res: String.raw`\(1\)` },
+    { t: '1 пара', q: 'Сколько отношений?', check: '6',
+      b: String.raw`<p>Одна пара \((x,y)\), \(x\ne y\): выбираем двухэлементное подмножество (\(C_3^1=3\) способа) и направление (2 способа). Отношение из одной пары транзитивно (пример 10.10).</p>`, res: String.raw`\(3\cdot2=6\)` },
+    { t: '2 пары', q: 'Сколько отношений?', check: '6',
+      b: String.raw`<p>Выбираем два подмножества: \(C_3^2=3\) способа. У них один общий элемент, например \(\{1,2\}\) и \(\{1,3\}\) — общий 1. Направлений \(2\cdot2=4\):</p><ul class="props"><li>\((1,2),(1,3)\) — обе из 1: цепочки \((x,y),(y,z)\) нет, транзитивно;</li><li>\((2,1),(3,1)\) — обе в 1: транзитивно;</li><li>\((2,1),(1,3)\): цепочка есть, а \((2,3)\notin R\) — не транзитивно;</li><li>\((3,1),(1,2)\): цепочка есть, а \((3,2)\notin R\) — не транзитивно.</li></ul><p>Подходят 2 из 4.</p>`, res: String.raw`\(3\cdot2=6\)` },
+    { t: '3 пары', q: 'Сколько отношений?', check: '6',
+      b: String.raw`<p>Задействованы все три подмножества, направлений \(2\cdot2\cdot2=8\). Два из них — циклы \(1\to2\to3\to1\) и \(1\to3\to2\to1\): например, \((1,2),(2,3)\in R\), а \((1,3)\notin R\) (там уже \((3,1)\)) — не транзитивно. Остальные 6 устроены как \(x\to y,\ x\to z,\ y\to z\): единственная цепочка \((x,y),(y,z)\) замыкается парой \((x,z)\) — транзитивны.</p>`, res: String.raw`\(8-2=6\)` },
+    { t: 'Ответ', q: 'Сколько всего?', check: '19',
+      b: '<p>Случаи не пересекаются, по правилу суммы:</p>', res: String.raw`\(1+6+6+6=19\)` }
+  ],
+  answer: { kind: 'number', value: '19', show: String.raw`<p>\(19\)</p>` }
+};
+
+SOL['p-9-1a'] = {
+  src: 'Твоё решение.',
+  intro: '<p>Будем по очереди выбирать пару для очередного носка.</p>',
+  steps: [
+    { t: 'Какой носок «первый»',
+      b: String.raw`<p><span class="add">Пронумеруем носки числами от 1 до 12. «Первый» носок — носок с наименьшим номером среди тех, что ещё не разбиты на пары.</span></p>` },
+    { t: 'Пара для первого носка', q: 'Сколько вариантов?', check: '11',
+      b: '<p>Берём первый носок и выбираем ему пару из оставшихся носков:</p>',
+      res: String.raw`\(11\) вариантов` },
+    { t: 'Следующие пары', q: 'Сколько вариантов для второй пары?', check: '9',
+      b: String.raw`<p>Остаётся 10 носков. Берём первый из оставшихся — для него уже 9 вариантов. Потом остаётся 8 носков — 7 вариантов, затем 5, 3 и 1.</p>`,
+      res: String.raw`\(11,\ 9,\ 7,\ 5,\ 3,\ 1\)` },
+    { t: 'Почему каждое разбиение посчитано ровно один раз',
+      b: String.raw`<p>Так каждое разбиение учитывается ровно один раз. <span class="add">По разбиению выборы восстанавливаются однозначно: очередной носок определён правилом (наименьший номер), а его пара — самим разбиением. И наоборот, любая цепочка выборов даёт разбиение на 6 пар. Порядок пар нигде не появляется, потому что очередной носок не выбирается, а задан правилом.</span></p>` },
+    { t: 'Ответ', q: 'Сколько разбиений?', check: '10395',
+      b: String.raw`<p>По правилу произведения: \(11\cdot9=99\), \(99\cdot7=693\), \(693\cdot5=3465\), \(3465\cdot3=10395\).</p><p>Проверка по теореме 8.7: \(\dfrac{12!}{6!\,(2!)^6}=\dfrac{479001600}{720\cdot64}=10395\).</p>`,
+      res: String.raw`\(N=11\cdot9\cdot7\cdot5\cdot3\cdot1=10395\)` }
+  ],
+  answer: { kind: 'number', value: '10395', show: String.raw`<p>\(10395\)</p>` }
+};
+
+SOL['p-9-1b'] = {
+  src: 'Твоё решение.',
+  intro: '<p>Носки одного цвета неотличимы, поэтому считаем только <b>типы пар</b>: КК, СС, КС и пары с жёлтым или зелёным носком.</p>',
+  steps: [
+    { t: 'Случаи по жёлтому и зелёному носкам',
+      b: '<p>Разбираем случаи по тому, куда попали жёлтый и зелёный носки: ЖЗ; ЖК и ЗК; ЖС и ЗС; ЖК и ЗС; ЖС и ЗК. <span class="add">Жёлтый носок стоит в паре либо с зелёным, либо с красным, либо с синим, и так же зелёный. Поэтому других случаев нет, и случаи не пересекаются (лекция 2, § 2.1).</span></p>',
+      res: '5 случаев' },
+    { t: 'Сколько разбиений в одном случае', q: 'Разбиений при 5 К и 5 С', check: '3',
+      b: String.raw`<p>Если после размещения жёлтого и зелёного остаётся \(r\) красных и \(s\) синих, а пар КС будет \(k\), то остальные носки обязаны образовать пары КК и СС. Поэтому \(r-k\) и \(s-k\) должны быть чётными и неотрицательными. Для фиксированных пар с жёлтым и зелёным носком каждое допустимое \(k\) задаёт ровно одно разбиение <span class="add">(пар КК будет \(\frac{r-k}{2}\), пар СС — \(\frac{s-k}{2}\))</span>.</p><p>Например, если осталось 5 красных и 5 синих, возможны разбиения:</p><ul class="props"><li>2 КК, 2 СС, 1 КС;</li><li>1 КК, 1 СС, 3 КС;</li><li>5 КС.</li></ul>`,
+      res: String.raw`\(k=1,3,5\) — 3 разбиения` },
+    { t: 'Все случаи',
+      b: '<div class="tblwrap"><table class="pgrid wide"><tr><th>Жёлтый в паре с</th><th>Зелёный в паре с</th><th>Остаток</th><th>Пар КС</th><th>Способов</th></tr><tr><td>зелёным</td><td>жёлтым</td><td>5 К, 5 С</td><td>1, 3, 5</td><td>3</td></tr><tr><td>красным</td><td>красным</td><td>3 К, 5 С</td><td>1, 3</td><td>2</td></tr><tr><td>синим</td><td>синим</td><td>5 К, 3 С</td><td>1, 3</td><td>2</td></tr><tr><td>красным</td><td>синим</td><td>4 К, 4 С</td><td>0, 2, 4</td><td>3</td></tr><tr><td>синим</td><td>красным</td><td>4 К, 4 С</td><td>0, 2, 4</td><td>3</td></tr></table></div>',
+      res: '3, 2, 2, 3, 3' },
+    { t: 'Ответ', q: 'Сколько разбиений?', check: '13',
+      b: '<p>Складываем непересекающиеся случаи (правило суммы):</p>',
+      res: String.raw`\(N=3+2+2+3+3=13\)` }
+  ],
+  answer: { kind: 'number', value: '13', show: String.raw`<p>\(13\)</p>` }
+};
+
+/* ===== Дословные версии решений Макса (заменяют записи выше) ===== */
+SOL['p-8-1'] = {
+  src: SRC8,
+  intro: '<p>Сначала посчитаем шеренги, а потом перейдём к хороводам, как в задаче 9.2.</p>',
+  steps: [
+    { t: 'Шеренги с чередованием.', q: 'Сколько шеренг?', check: '28800',
+      b: String.raw`<p>Шеренга начинается либо с мальчика, либо с девочки: \(2\) варианта. Если начало выбрано, то места мальчиков и места девочек определены. \(5\) мальчиков на свои \(5\) мест можно поставить \(5!=120\) способами, \(5\) девочек на свои места тоже \(5!=120\) способами. По правилу произведения</p>`,
+      res: String.raw`\(2\cdot 5!\cdot 5!=2\cdot 120\cdot 120=28800\) шеренг` },
+    { t: 'Переход к хороводам.', q: 'Сколько хороводов?', check: '2880',
+      b: String.raw`<p>Если в шеренге соседи возьмутся за руки, а первый возьмётся за руку с последним, получится хоровод. Хоровод из \(10\) человек можно разорвать в \(10\) местах, и получатся \(10\) разных шеренг. Мальчики и девочки в хороводе чередуются, поэтому во всех этих \(10\) шеренгах они тоже чередуются. Значит, каждому хороводу соответствуют ровно \(10\) шеренг из пункта 1, а по шеренге хоровод восстанавливается однозначно. Поэтому хороводов в \(10\) раз меньше:</p>`,
+      res: String.raw`\(\dfrac{28800}{10}=2880\)` }
+  ],
+  notes: '<p>В пункте 2 не сказано обратное: в шеренге из пункта 1 первый и последний — разного пола (места 1 и 10 разной чётности), поэтому хоровод из неё тоже чередуется. Могут спросить.</p>',
+  answer: { kind: 'number', value: '2880', show: String.raw`<p>\(2880\)</p>` }
+};
+
+SOL['p-8-2'] = {
+  src: SRC8,
+  intro: String.raw`<p>В числе \(6\) цифр, значит чётных цифр \(3\) и нечётных \(3\). Чётных цифр \(5\) (\(0,2,4,6,8\)), нечётных тоже \(5\) (\(1,3,5,7,9\)).</p>`,
+  steps: [
+    { t: 'Разрешим ноль в начале.', q: 'Сколько строк?', check: '312500',
+      b: String.raw`<p>Посчитаем строки из \(6\) цифр, в которых \(3\) чётные и \(3\) нечётные цифры.</p><ul class="props"><li>выбираем, на каких \(3\) позициях из \(6\) стоят чётные цифры: \(C_6^3=20\) способов;</li><li>на каждую из \(6\) позиций ставим цифру нужной чётности: по \(5\) вариантов, всего \(5^6=15625\).</li></ul>`,
+      res: String.raw`\(C_6^3\cdot 5^6=20\cdot 15625=312500\)` },
+    { t: 'Вычтем строки с нулём в начале.', q: 'Сколько таких строк?', check: '31250',
+      b: String.raw`<p>Такая строка не является 6-значным числом. Первая цифра \(0\) чётная, поэтому на остальных \(5\) позициях должно быть \(2\) чётные и \(3\) нечётные цифры.</p><ul class="props"><li>выбираем \(2\) позиции из \(5\) для чётных цифр: \(C_5^2=10\) способов;</li><li>на каждую из \(5\) позиций ставим цифру нужной чётности: \(5^5=3125\).</li></ul>`,
+      res: String.raw`\(C_5^2\cdot 5^5=10\cdot 3125=31250\)` },
+    { t: 'Ответ.', q: 'Сколько чисел?', check: '281250',
+      b: '', res: String.raw`\(312500-31250=281250\)` }
+  ],
+  answer: { kind: 'number', value: '281250', show: String.raw`<p>\(281250\)</p>` }
+};
+
+SOL['p-8-3'] = {
+  src: SRC8,
+  intro: String.raw`<p>Пусть \(A\), \(F\), \(S\) — множества туристов, которые знают английский, французский и испанский соответственно. Хотя бы один язык знают туристы из \(A\cup F\cup S\). По формуле включений и исключений (теорема 8.3) \[|A\cup F\cup S|=|A|+|F|+|S|-|A\cap F|-|A\cap S|-|F\cap S|+|A\cap F\cap S|.\]</p>`,
+  steps: [
+    { t: '', q: 'Сумма', check: '46',
+      b: String.raw`<p>складываем знающих каждый язык: \(20+15+11=46\). Кто знает два языка, посчитан дважды, кто знает три — трижды;</p>` },
+    { t: '', q: 'Что осталось?', check: '31',
+      b: String.raw`<p>вычитаем пересечения по два: \(46-7-5-3=31\). Теперь знающие ровно два языка посчитаны по одному разу, а знающие все три — \(3-3=0\) раз;</p>` },
+    { t: '', q: 'Знают хотя бы один', check: '33',
+      b: String.raw`<p>прибавляем знающих все три: \(31+2=33\).</p>`, res: String.raw`\(|A\cup F\cup S|=33\)` },
+    { t: '', q: 'Сколько человек?', check: '7',
+      b: '<p>Ни одного языка не знают остальные:</p>', res: String.raw`\(40-33=7\)` }
+  ],
+  answer: { kind: 'number', value: '7', show: String.raw`<p>\(7\)</p>` }
+};
+
+SOL['p-8-4'] = {
+  src: SRC8,
+  intro: String.raw`<p>Пронумеруем клетки:</p>${numgrid()}<p>Раскраска — это выбор множества закрашенных клеток. Крайних линий \(4\): верхняя \(\{1,2,3\}\), нижняя \(\{7,8,9\}\), левая \(\{1,4,7\}\), правая \(\{3,6,9\}\). Обозначим через \(A_{\text{В}}\), \(A_{\text{Н}}\), \(A_{\text{Л}}\), \(A_{\text{П}}\) множества раскрасок, в которых закрашены все клетки соответствующей линии. Нужно найти \(|A_{\text{В}}\cup A_{\text{Н}}\cup A_{\text{Л}}\cup A_{\text{П}}|\) по формуле включений и исключений (теорема 8.3).</p><p>Пересечение нескольких множеств — это раскраски, в которых закрашены все клетки всех выбранных линий. Эти клетки зафиксированы, а каждую из остальных клеток можно закрасить или нет, то есть \(2\) способами. Поэтому в каждом пересечении \(2^{\text{число свободных клеток}}\) раскрасок.</p>`,
+  steps: [
+    { t: String.raw`Одна линия (\(4\) слагаемых, знак \(+\)).`, q: 'Сумма', check: '256',
+      b: String.raw`<p>Линия занимает \(3\) клетки, свободных \(6\):</p>`, res: String.raw`\(4\cdot 2^6=4\cdot 64=256\)` },
+    { t: String.raw`Две линии (\(C_4^2=6\) слагаемых, знак \(-\)).`, q: 'Сумма', check: '80',
+      b: String.raw`<ul class="props"><li>две параллельные линии (верхняя и нижняя, левая и правая), \(2\) пары. Общих клеток нет, заняты \(6\) клеток, свободных \(3\): \(2\cdot 2^3=16\);</li><li>строка и столбец, \(4\) пары. У них одна общая угловая клетка, заняты \(3+3-1=5\) клеток, свободных \(4\): \(4\cdot 2^4=64\).</li></ul>`, res: String.raw`\(16+64=80\)` },
+    { t: String.raw`Три линии (\(C_4^3=4\) слагаемых, знак \(+\)).`, q: 'Сумма', check: '16',
+      b: String.raw`<p>Среди любых трёх линий две параллельные и одна поперёк. Заняты \(7\) клеток (все, кроме центральной \(5\) и одной клетки в середине стороны), свободных \(2\):</p>`, res: String.raw`\(4\cdot 2^2=16\)` },
+    { t: String.raw`Все четыре линии (\(1\) слагаемое, знак \(-\)).`, q: 'Слагаемое', check: '2',
+      b: String.raw`<p>Заняты все клетки, кроме центральной, свободна \(1\) клетка:</p>`, res: String.raw`\(2^1=2\)` },
+    { t: 'Ответ.', q: 'Сколько раскрасок?', check: '190',
+      b: '', res: String.raw`\(256-80+16-2=190\)` }
+  ],
+  answer: { kind: 'number', value: '190', show: String.raw`<p>\(190\)</p>` }
+};
+
+SOL['p-9-1a'] = {
+  src: 'Твоё решение.',
+  steps: [
+    { t: '', q: 'Сколько вариантов?', check: '11',
+      b: '<p>Берём первый носок и выбираем ему пару: <b>11 вариантов</b>.</p>' },
+    { t: '', q: 'Сколько для следующего?', check: '9',
+      b: '<p>Затем берём первый из оставшихся носков: для него уже <b>9 вариантов</b>, потом <b>7, 5, 3, 1</b>.</p>' },
+    { t: '', q: 'Сколько разбиений?', check: '10395',
+      b: String.raw`<p>Так каждое разбиение учитывается ровно один раз:</p>\[N=11\cdot9\cdot7\cdot5\cdot3\cdot1=\boxed{10395}.\]` }
+  ],
+  notes: String.raw`<p>На КР могут спросить, какой носок «первый» и почему разбиение учитывается ровно один раз. Ответ: пронумеруем носки 1–12, «первый» — с наименьшим номером среди ещё не разбитых; тогда по разбиению все выборы восстанавливаются однозначно.</p><p>Проверка другим способом (теорема 8.7): \(\dfrac{12!}{6!\,(2!)^6}=10395\).</p>`,
+  answer: { kind: 'number', value: '10395', show: String.raw`<p>\(10395\)</p>` }
+};
+
+const TBL_91B = String.raw`<div class="tblwrap"><table class="pgrid wide"><tr><th>Жёлтый в паре с</th><th>Зелёный в паре с</th><th>Остаток красных и синих</th><th>Возможное число пар КС</th><th>Способов</th></tr><tr><td>зелёным</td><td>жёлтым</td><td>\(5\) К, \(5\) С</td><td>\(1,3,5\)</td><td>\(3\)</td></tr><tr><td>красным</td><td>красным</td><td>\(3\) К, \(5\) С</td><td>\(1,3\)</td><td>\(2\)</td></tr><tr><td>синим</td><td>синим</td><td>\(5\) К, \(3\) С</td><td>\(1,3\)</td><td>\(2\)</td></tr><tr><td>красным</td><td>синим</td><td>\(4\) К, \(4\) С</td><td>\(0,2,4\)</td><td>\(3\)</td></tr><tr><td>синим</td><td>красным</td><td>\(4\) К, \(4\) С</td><td>\(0,2,4\)</td><td>\(3\)</td></tr></table></div>`;
+const P_91B = [
+  String.raw`<p>Для пункта <b>а</b> ничего не меняется: там все носки разные, поэтому ответ остаётся \(\boxed{10395}\).</p><p><b>Пункт б</b></p><p>Носки одного цвета неотличимы, поэтому считаем только <b>типы пар</b>: КК, СС, КС и пары с жёлтым или зелёным носком.</p>`,
+  String.raw`<p>Разбираем случаи по тому, куда попали жёлтый и зелёный носки. Если после их размещения остаётся \(r\) красных и \(s\) синих, а пар КС будет \(k\), то остальные носки обязаны образовать пары КК и СС. Поэтому \(r-k\) и \(s-k\) должны быть чётными и неотрицательными.</p>`,
+  String.raw`<p>Например, если осталось \(5\) красных и \(5\) синих, возможны разбиения:</p><ul class="props"><li>\(2\) КК, \(2\) СС, \(1\) КС;</li><li>\(1\) КК, \(1\) СС, \(3\) КС;</li><li>\(5\) КС.</li></ul>`,
+  '<p>Для фиксированных пар с жёлтым и зелёным носком каждое допустимое \(k\) задаёт ровно одно разбиение.</p>'.replace('\\(k\\)', '\\(k\\)'),
+  String.raw`<p>Складываем непересекающиеся случаи:</p>\[N=3+2+2+3+3=\boxed{13}.\]`
+];
+SOL['p-9-1b'] = {
+  src: 'Твоё решение.',
+  intro: P_91B[0],
+  steps: [
+    { t: '', b: P_91B[1] + TBL_91B },
+    { t: '', q: 'Разбиений при 5 К и 5 С', check: '3', b: P_91B[2] + String.raw`<p>Для фиксированных пар с жёлтым и зелёным носком каждое допустимое \(k\) задаёт ровно одно разбиение.</p>` },
+    { t: '', q: 'Сколько разбиений?', check: '13', b: P_91B[4] }
+  ],
+  notes: String.raw`<p>Могут спросить, почему других случаев нет: жёлтый носок стоит в паре либо с зелёным, либо с красным, либо с синим, и так же зелёный — это и есть 5 строк таблицы.</p><p>И почему одно \(k\) даёт одно разбиение: пар КК будет \(\frac{r-k}{2}\), пар СС — \(\frac{s-k}{2}\).</p>`,
+  answer: { kind: 'number', value: '13', show: String.raw`<p>\(13\)</p>` }
+};
+
+/* ===== ДЗ 8 — вернул как было ===== */
+SOL['p-8-1'] = {
+  src: SRC8,
+  intro: '<p>Сначала посчитаем шеренги, а потом перейдём к хороводам, как в задаче 9.2.</p>',
+  steps: [
+    { t: 'Шеренги с чередованием', q: 'Сколько шеренг?', check: '28800',
+      b: String.raw`<p>Шеренга начинается либо с мальчика, либо с девочки: \(2\) варианта. Если начало выбрано, то места мальчиков и места девочек определены. 5 мальчиков на свои 5 мест можно поставить \(5!=120\) способами, 5 девочек на свои места — тоже \(5!=120\) способами. По правилу произведения:</p>`,
+      res: String.raw`\(2\cdot5!\cdot5!=2\cdot120\cdot120=28800\) шеренг` },
+    { t: 'Переход к хороводам', q: 'Сколько хороводов?', check: '2880',
+      b: String.raw`<p>Если в шеренге соседи возьмутся за руки, а первый возьмётся за руку с последним, получится хоровод. Хоровод из 10 человек можно разорвать в 10 местах, и получатся 10 разных шеренг. Мальчики и девочки в хороводе чередуются, поэтому во всех этих 10 шеренгах они тоже чередуются. <span class="add">И наоборот: в шеренге из пункта 1 первый и последний — разного пола (места 1 и 10 разной чётности), поэтому хоровод из неё тоже чередуется.</span> Значит, каждому хороводу соответствуют ровно 10 шеренг из пункта 1, а по шеренге хоровод восстанавливается однозначно. Поэтому хороводов в 10 раз меньше:</p>`,
+      res: String.raw`\(\dfrac{28800}{10}=2880\)` }
+  ],
+  answer: { kind: 'number', value: '2880', show: String.raw`<p>\(2880\)</p>` }
+};
+
+SOL['p-8-2'] = {
+  src: SRC8,
+  intro: '<p>В числе 6 цифр, значит, чётных цифр 3 и нечётных 3. Чётных цифр 5 (0, 2, 4, 6, 8), нечётных тоже 5 (1, 3, 5, 7, 9).</p>',
+  steps: [
+    { t: 'Разрешим ноль в начале', q: 'Сколько строк?', check: '312500',
+      b: String.raw`<p>Посчитаем строки из 6 цифр, в которых 3 чётные и 3 нечётные цифры.</p><ul class="props"><li>выбираем, на каких 3 позициях из 6 стоят чётные цифры: \(C_6^3=20\) способов;</li><li>на каждую из 6 позиций ставим цифру нужной чётности: по 5 вариантов, всего \(5^6=15625\).</li></ul>`,
+      res: String.raw`\(C_6^3\cdot5^6=20\cdot15625=312500\)` },
+    { t: 'Вычтем строки с нулём в начале', q: 'Сколько таких строк?', check: '31250',
+      b: String.raw`<p>Такая строка не является 6-значным числом. Первая цифра 0 чётная, поэтому на остальных 5 позициях должно быть 2 чётные и 3 нечётные цифры.</p><ul class="props"><li>выбираем 2 позиции из 5 для чётных цифр: \(C_5^2=10\) способов;</li><li>на каждую из 5 позиций ставим цифру нужной чётности: \(5^5=3125\).</li></ul>`,
+      res: String.raw`\(C_5^2\cdot5^5=10\cdot3125=31250\)` },
+    { t: 'Ответ', q: 'Сколько чисел?', check: '281250',
+      b: '<p>Из всех строк вычитаем строки с нулём в начале:</p>',
+      res: String.raw`\(312500-31250=281250\)` }
+  ],
+  answer: { kind: 'number', value: '281250', show: String.raw`<p>\(281250\)</p>` }
+};
+
+SOL['p-8-3'] = {
+  src: SRC8,
+  intro: String.raw`<p>Пусть \(A\), \(F\), \(S\) — множества туристов, которые знают английский, французский и испанский соответственно. Хотя бы один язык знают туристы из \(A\cup F\cup S\). По формуле включений и исключений (теорема 8.3) \[|A\cup F\cup S|=|A|+|F|+|S|-|A\cap F|-|A\cap S|-|F\cap S|+|A\cap F\cap S|.\]</p>`,
+  steps: [
+    { t: 'Складываем знающих каждый язык', q: 'Сумма', check: '46',
+      b: String.raw`<p>\(20+15+11=46\). Кто знает два языка, посчитан дважды, кто знает три — трижды.</p>`, res: String.raw`\(46\)` },
+    { t: 'Вычитаем пересечения по два', q: 'Что осталось?', check: '31',
+      b: String.raw`<p>\(46-7-5-3=31\). Теперь знающие ровно два языка посчитаны по одному разу, а знающие все три — \(3-3=0\) раз.</p>`, res: String.raw`\(31\)` },
+    { t: 'Прибавляем знающих все три', q: 'Знают хотя бы один', check: '33',
+      b: String.raw`<p>\(31+2=33\).</p>`, res: String.raw`\(|A\cup F\cup S|=33\)` },
+    { t: 'Не знают ни одного языка', q: 'Сколько человек?', check: '7',
+      b: '<p>Ни одного языка не знают остальные:</p>', res: String.raw`\(40-33=7\)` }
+  ],
+  answer: { kind: 'number', value: '7', show: String.raw`<p>\(7\)</p>` }
+};
+
+SOL['p-8-4'] = {
+  src: SRC8,
+  intro: String.raw`<p>Пронумеруем клетки:</p>${numgrid()}<p>Раскраска — это выбор множества закрашенных клеток. Крайних линий 4: верхняя \(\{1,2,3\}\), нижняя \(\{7,8,9\}\), левая \(\{1,4,7\}\), правая \(\{3,6,9\}\). Обозначим через \(A_{\text{В}}, A_{\text{Н}}, A_{\text{Л}}, A_{\text{П}}\) множества раскрасок, в которых закрашены все клетки соответствующей линии. Нужно найти \(|A_{\text{В}}\cup A_{\text{Н}}\cup A_{\text{Л}}\cup A_{\text{П}}|\) по формуле включений и исключений (теорема 8.3).</p><p>Пересечение нескольких множеств — это раскраски, в которых закрашены все клетки всех выбранных линий. Эти клетки зафиксированы, а каждую из остальных клеток можно закрасить или нет, то есть 2 способами. Поэтому в каждом пересечении \(2^{\text{число свободных клеток}}\) раскрасок.</p>`,
+  steps: [
+    { t: 'Одна линия (4 слагаемых, знак +)', q: 'Сумма', check: '256',
+      b: `<p>Линия занимает 3 клетки, свободных 6. ${mini([1, 2, 3], 'Закрашена верхняя линия')}</p>`,
+      res: String.raw`\(4\cdot2^6=4\cdot64=256\)` },
+    { t: String.raw`Две линии (\(C_4^2=6\) слагаемых, знак −)`, q: 'Сумма', check: '80',
+      b: String.raw`<ul class="props"><li>две параллельные линии (верхняя и нижняя, левая и правая), 2 пары. Общих клеток нет, заняты 6 клеток, свободных 3: \(2\cdot2^3=16\) ${mini([1, 2, 3, 7, 8, 9], 'Верхняя и нижняя линии')}</li><li>строка и столбец, 4 пары. У них одна общая угловая клетка, заняты \(3+3-1=5\) клеток, свободных 4: \(4\cdot2^4=64\) ${mini([1, 2, 3, 4, 7], 'Верхняя и левая линии')}</li></ul>`,
+      res: String.raw`\(16+64=80\)` },
+    { t: String.raw`Три линии (\(C_4^3=4\) слагаемых, знак +)`, q: 'Сумма', check: '16',
+      b: String.raw`<p>Среди любых трёх линий две параллельные и одна поперёк. Заняты 7 клеток (все, кроме центральной 5 и одной клетки в середине стороны), свободных 2: ${mini([1, 2, 3, 4, 7, 8, 9], 'Верхняя, нижняя и левая линии')}</p>`,
+      res: String.raw`\(4\cdot2^2=16\)` },
+    { t: 'Все четыре линии (1 слагаемое, знак −)', q: 'Слагаемое', check: '2',
+      b: String.raw`<p>Заняты все клетки, кроме центральной, свободна 1 клетка: ${mini([1, 2, 3, 4, 6, 7, 8, 9], 'Все четыре крайние линии')}</p>`,
+      res: String.raw`\(2^1=2\)` },
+    { t: 'Ответ', q: 'Сколько раскрасок?', check: '190',
+      b: '<p>Собираем по формуле включений и исключений:</p>', res: String.raw`\(256-80+16-2=190\)` }
+  ],
+  answer: { kind: 'number', value: '190', show: String.raw`<p>\(190\)</p>` }
+};
+
+SOL['p-9-2'] = {
+  src: 'Разобрано в чате.',
+  intro: String.raw`<p>Букет — это решение уравнения \(w+p+r=51\), где \(w, p, r\) — числа белых, розовых и красных роз (\(\ge 0\)). Без ограничений это 51 шар и 2 перегородки:</p>\[C_{53}^{2}=\frac{53\cdot 52}{2}=\boxed{1378}\]<p>Теперь вычитаем «плохие» букеты, где какого-то цвета больше, чем есть в магазине. Это та же схема, что в лекции 9, задача 9.5.</p>`,
+  steps: [
+    { t: String.raw`Белых больше 30, то есть \(w\ge 31\).`, q: 'Сколько таких букетов?', check: '231',
+      b: String.raw`<p>Сразу кладём в букет 31 белую розу. Осталось добрать \(51-31=20\) роз как угодно: \(w'+p+r=20\), где \(w'=w-31\ge 0\). Это 20 шаров и 2 перегородки:</p>\[C_{22}^{2}=\frac{22\cdot 21}{2}=\boxed{231}\]<p>Почему это ровно плохие букеты: каждому букету с \(w\ge 31\) соответствует ровно одно решение нового уравнения, и обратно — добавляем 31 белую.</p>` },
+    { t: String.raw`Розовых больше 40, то есть \(p\ge 41\).`, q: 'Сколько таких букетов?', check: '66',
+      b: String.raw`<p>Кладём 41 розовую, остаётся \(51-41=10\):</p>\[C_{12}^{2}=\frac{12\cdot 11}{2}=\boxed{66}\]` },
+    { t: String.raw`Красных больше 50, то есть \(r\ge 51\).`, q: 'Сколько таких букетов?', check: '1',
+      b: String.raw`<p>Кладём 51 красную, остаётся \(0\). Подходит одно решение — букет из 51 красной розы:</p>\[C_{2}^{2}=\boxed{1}\]` },
+    { t: 'Два нарушения сразу невозможны.',
+      b: String.raw`<p>Например, белых и розовых одновременно слишком много — это минимум \(31+41=72>51\) роз. Для остальных пар тем более. Поэтому все пересечения пусты, и по формуле включений и исключений просто вычитаем три числа.</p>` },
+    { t: 'Ответ.', q: 'Сколько букетов?', check: '1080',
+      b: String.raw`\[1378-231-66-1=\boxed{1080}\]` }
+  ],
+  answer: { kind: 'number', value: '1080', show: String.raw`<p>\(1080\)</p>` }
+};
+
+const P_93 = [
+  String.raw`<p><b>Задача 9.3</b></p><p>Найдём количество двоичных слов длины \(12\), содержащих подслово \(1100\) хотя бы один раз.</p><p>Пусть \(A_i\) - множество слов, в которых \(1100\) начинается с позиции \(i\). Тогда:</p>\[1\le i\le9.\]<p>Нужно найти:</p>\[|A_1\cup A_2\cup\cdots\cup A_9|.\]<p>Используем включения-исключения.</p>`,
+  String.raw`<p>Для фиксированного \(i\) четыре символа заданы, остаются \(8\) свободных:</p>\[|A_i|=2^8=256.\]<p>По всем \(9\) позициям:</p>\[9\cdot2^8=2304.\]`,
+  String.raw`<p>Подслово \(1100\) не может пересекаться само с собой. Поэтому для двух вхождений на позициях \(i&lt;j\) нужно:</p>\[j\ge i+4.\]<p>Количество таких пар:</p>\[5+4+3+2+1=15.\]<p>Два вхождения фиксируют \(8\) символов, остаются \(4\) свободных. Для каждой пары получаем:</p>\[2^4=16\]<p>слов.</p><p>Вычитаем:</p>\[15\cdot2^4=240.\]`,
+  String.raw`<p>Три вхождения возможны только на позициях \(1,5,9\). Получается одно слово:</p>\[110011001100.\]<p>По включениям-исключениям прибавляем его обратно:</p>\[+1.\]<p>Четырёх вхождений быть не может, поскольку потребовалось бы \(16\) символов.</p>`,
+  String.raw`\[\boxed{9\cdot2^8-15\cdot2^4+1=2304-240+1=2065}.\]`
+];
+SOL['p-9-3'] = {
+  src: 'Твоё решение.',
+  intro: P_93[0],
+  steps: [
+    { t: '1. Одно вхождение', q: 'Сумма', check: '2304', b: P_93[1] },
+    { t: '2. Два вхождения', q: 'Вычитаем', check: '240', b: P_93[2] },
+    { t: '3. Три вхождения', q: 'Прибавляем', check: '1', b: P_93[3] },
+    { t: 'Ответ', q: 'Сколько слов?', check: '2065', b: P_93[4] }
+  ],
+  answer: { kind: 'number', value: '2065', show: String.raw`<p>\(2065\)</p>` }
+};
+
+const P_94 = [
+  String.raw`<p>Пусть \(x_i\) - число шариков в коробке \(i\).</p>`,
+  String.raw`<p>Сначала кладём обязательный минимум:</p>\[1+2+3+4+5=15.\]<p>Остаётся распределить \(5\) шариков.</p>`,
+  String.raw`<p>Пусть \(y_i=x_i-i\). Тогда:</p>\[y_1+\cdots+y_5=5,\qquad y_i\ge0.\]<p>Из \(x_i\le3i\) следует \(y_i\le2i\). При сумме \(5\) важны только ограничения:</p>\[y_1\le2,\qquad y_2\le4.\]`,
+  String.raw`<p>Без верхних ограничений:</p>\[\binom{5+4}{4}=\binom94=126.\]`,
+  String.raw`<p>Вычитаем нарушения:</p><ul class="props"><li>\(y_1\ge3\): остаётся распределить \(2\) шарика, получаем \(\binom64=15\);</li><li>\(y_2\ge5\): только \(1\) вариант.</li></ul><p>Одновременно нарушения невозможны, поскольку \(3+5&gt;5\).</p>`,
+  String.raw`\[\boxed{126-15-1=110}.\]`
+];
+SOL['p-9-4'] = {
+  src: 'Твоё решение.',
+  intro: P_94[0],
+  steps: [
+    { t: '', q: 'Сколько остаётся?', check: '5', b: P_94[1] },
+    { t: '', b: P_94[2] },
+    { t: '', q: 'Без верхних ограничений', check: '126', b: P_94[3] },
+    { t: '', q: 'Сколько вычитаем всего?', check: '16', b: P_94[4] },
+    { t: '', q: 'Ответ', check: '110', b: P_94[5] }
+  ],
+  answer: { kind: 'number', value: '110', show: String.raw`<p>\(110\)</p>` }
+};
+
+const SRC11 = 'Записано по доске с занятия 1 декабря — не дословно: на доске только схема.';
+const FIG_111 = String.raw`<figure class="fig small"><svg viewBox="0 0 300 120" role="img" aria-label="a и c в отношении E1, c и b в отношении E2, значит a и b в E1∪E2">
+<line x1="65" y1="45" x2="135" y2="45" class="arr-acc"/>
+<line x1="165" y1="45" x2="235" y2="45" class="arr"/>
+<path d="M 58 60 Q 150 115 242 60" class="arr-dash"/>
+<g class="node"><circle cx="50" cy="45" r="15"/><text x="50" y="46" class="v">a</text></g>
+<g class="node"><circle cx="150" cy="45" r="15"/><text x="150" y="46" class="v">c</text></g>
+<g class="node"><circle cx="250" cy="45" r="15"/><text x="250" y="46" class="v">b</text></g>
+<text x="100" y="26" class="lab acc">E₁</text><text x="200" y="26" class="lab">E₂</text><text x="150" y="108" class="lab muted">E₁ ∪ E₂</text>
+</svg><figcaption>\(a\) и \(c\) — в одном классе \(E_1\), \(c\) и \(b\) — в одном классе \(E_2\).</figcaption></figure>`;
+
+SOL['p-11-1'] = {
+  src: SRC11,
+  intro: String.raw`<p>Докажем от противного. Утверждение имеет вид «A или B или C», его отрицание — «не A, не B и не C».</p>`,
+  steps: [
+    { t: 'Предположим противное',
+      b: String.raw`<p>Пусть \(C_1\cap C_2\ne\varnothing\), \(C_1\not\subseteq C_2\) и \(C_2\not\subseteq C_1\). Тогда</p>\[\exists a\in C_1\setminus C_2,\qquad \exists b\in C_2\setminus C_1,\qquad \exists c\in C_1\cap C_2.\]` },
+    { t: String.raw`Пары в \(E_1\) и \(E_2\)`,
+      b: String.raw`<p>\(a, c\in C_1\) — один класс \(E_1\), поэтому \((a,c)\in E_1\). \(b, c\in C_2\) — один класс \(E_2\), поэтому \((c,b)\in E_2\) (теорема 11.7).</p>${FIG_111}`,
+      res: String.raw`\((a,c)\in E_1,\ \ (c,b)\in E_2\)` },
+    { t: String.raw`Транзитивность \(E_1\cup E_2\)`,
+      b: String.raw`<p>Обе пары лежат в \(E_1\cup E_2\). Это отношение эквивалентности, значит, оно транзитивно:</p>`,
+      res: String.raw`\((a,b)\in E_1\cup E_2\)` },
+    { t: 'Противоречие',
+      b: String.raw`<p><span class="add">Если \((a,b)\in E_1\), то \(b\) в одном классе \(E_1\) с \(a\), то есть \(b\in C_1\) — противоречие с \(b\notin C_1\). Если \((a,b)\in E_2\), то \(a\) в одном классе \(E_2\) с \(b\), то есть \(a\in C_2\) — противоречие с \(a\notin C_2\). Значит, предположение неверно.</span></p>` }
+  ],
+  answer: { kind: 'text', show: String.raw`<p>Доказано: \(C_1\cap C_2=\varnothing\), или \(C_1\subseteq C_2\), или \(C_2\subseteq C_1\).</p>` }
+};
+
+SOL['p-11-2'] = {
+  src: SRC11,
+  intro: String.raw`<p>Пусть в графе \(n\) вершин, сумма степеней равна 26.</p>`,
+  steps: [
+    { t: 'Оценка',
+      b: String.raw`<p>Граф простой (нет петель и кратных рёбер), поэтому у каждой вершины не больше \(n-1\) соседей. Сумма степеней не больше \(n(n-1)\):</p>\[n(n-1)\ge 26.\]` },
+    { t: String.raw`Наименьшее \(n\)`, q: 'Наименьшее n', check: '6',
+      b: String.raw`<p>\(n=5\): \(5\cdot4=20&lt;26\) — не хватает. \(n=6\): \(6\cdot5=30\ge26\).</p>`,
+      res: String.raw`\(n\ge6\)` },
+    { t: 'Пример',
+      b: String.raw`<p><span class="add">Нужен граф на 6 вершинах с суммой степеней 26: полный граф \(K_6\) без двух рёбер. В \(K_6\) сумма степеней \(6\cdot5=30\), каждое удалённое ребро уменьшает её на 2: \(30-2\cdot2=26\). Без примера ответ не обоснован.</span></p>` }
+  ],
+  answer: { kind: 'number', value: '6', show: String.raw`<p>\(6\)</p>` }
+};
+
+SOL['p-11-3'] = {
+  src: SRC11,
+  intro: String.raw`<p>Ребро: одна цифра совпадает, две другие меняются на \(\pm1\). Соседи слова \(abc\) (если цифры остаются от 0 до 9): \(a(b\pm1)(c\pm1)\), \((a\pm1)b(c\pm1)\), \((a\pm1)(b\pm1)c\).</p>`,
+  steps: [
+    { t: 'Инвариант — чётность суммы цифр',
+      b: String.raw`<p>По ребру две цифры меняются на \(\pm1\), поэтому сумма цифр меняется на \(-2\), \(0\) или \(+2\) — её чётность не меняется. Например, \(012\) (сумма 3) и \(113\) (сумма 5). Значит, слова с чётной суммой (Ч) и с нечётной (Н) лежат в разных компонентах.</p>`,
+      res: 'компонент не меньше 2' },
+    { t: String.raw`Путь до \(000\) или \(100\)`,
+      b: String.raw`<p>Из любого слова \(abc\) дойдём до \(000\) или \(100\):</p><ol class="props"><li>обнуляем третью цифру, первая не меняется: пока \(c&gt;0\), идём в \(a(b-1)(c-1)\), а если \(b=0\) — в \(a1(c-1)\). Получаем \(ab'0\);</li><li>обнуляем вторую, третья (0) не меняется: пока \(b'&gt;0\), идём в \((a-1)(b'-1)0\), а если \(a=0\) — в \(1(b'-1)0\). Получаем \(a'00\);</li><li>уменьшаем первую на 2: \(a'00\to(a'-1)10\to(a'-2)00\), пока не придём в \(000\) или \(100\).</li></ol><p>Чётность суммы по дороге не меняется: слова Ч приходят в \(000\), слова Н — в \(100\). Значит, все Ч связаны между собой и все Н связаны между собой. (На доске для Н другой конец: \(100, 010, 001\) соединены через \(111\).)</p>` },
+    { t: 'Ответ', q: 'Сколько компонент?', check: '2',
+      b: '<p>Компоненты — слова с чётной суммой цифр и слова с нечётной:</p>', res: String.raw`\(2\)` }
+  ],
+  answer: { kind: 'number', value: '2', show: String.raw`<p>\(2\)</p>` }
+};
+
+SOL['p-11-4'] = {
+  src: 'Разобрано в чате.',
+  intro: String.raw`<p>Решение в три шага: сначала докажем, что мальчиков и девочек поровну, потом — что мальчиков чётное число. Обе части — двойной подсчёт (лекция 11, теорема 11.10 и лемма 11.13).</p><p>Пусть мальчиков \(m\), девочек \(d\). Знакомство взаимно, поэтому знакомства — это рёбра графа, где вершины — дети.</p>`,
+  steps: [
+    { t: 'Мальчиков и девочек поровну',
+      b: String.raw`<p>Посчитаем двумя способами пары «знакомые мальчик и девочка».</p><ul class="props"><li>По мальчикам: каждый мальчик знает ровно 5 девочек, всего \(5m\) пар.</li><li>По девочкам: каждая девочка знает ровно 5 мальчиков, всего \(5d\) пар.</li></ul><p>Это одно и то же множество пар, поэтому</p>\[5m=5d\quad\Rightarrow\quad \boxed{m=d}.\]` },
+    { t: 'Мальчиков чётное число',
+      b: String.raw`<p>Возьмём граф только на мальчиках: ребро — если два мальчика знакомы. Каждый мальчик знает ровно 5 мальчиков, значит у каждой вершины степень 5. По теореме 11.10 сумма степеней равна удвоенному числу рёбер:</p>\[5m=2|E|.\]<p>Получается, \(5m\) чётно. Так как 5 нечётно, чётным должно быть \(m\): \(\boxed{m=2k}\).</p><p>Это же следует из леммы о рукопожатиях: все \(m\) вершин имеют нечётную степень 5, а таких вершин всегда чётное число.</p>` },
+    { t: 'Итог',
+      b: String.raw`\[m+d=2m=2\cdot 2k=\boxed{4k}\]<p>Число детей делится на 4.</p>` }
+  ],
+  notes: String.raw`<p><b>Где легко потерять баллы:</b></p><ul class="props"><li>нужно сказать, что знакомство взаимно, иначе нельзя считать граф неориентированным;</li><li>в шаге 1 нужно явно сказать, что \(5m\) и \(5d\) — это одно и то же множество пар;</li><li>в шаге 2 граф строится <b>только на мальчиках</b>. В общем графе на всех детях степень каждой вершины 10, и ничего не получится.</li></ul><p><b>Для самопроверки:</b> ситуация возможна. Например, 6 мальчиков и 6 девочек: все мальчики знакомы между собой, все девочки тоже; мальчики и девочки разбиты на пары «мальчик — девочка», которые между собой не знакомы, а со всеми остальными знакомы. У каждого ровно 5 знакомых мальчиков и 5 знакомых девочек, детей 12.</p>`,
+  answer: { kind: 'text', show: String.raw`<p>Доказано: \(m=d\), \(m=2k\), значит, детей \(4k\).</p>` }
+};
+
+/* ===== Краткие решения для КР ===== */
+const SHORT = {};
+SHORT['p-8-1'] = String.raw`<ol>
+<li>Шеренги с чередованием: начало (мальчик или девочка) — 2 способа, мальчики на свои места — \(5!\), девочки — \(5!\). По правилу произведения \(2\cdot5!\cdot5!=2\cdot120\cdot120=28800\).</li>
+<li>Хоровод с чередованием можно разорвать в 10 местах — получится 10 разных шеренг с чередованием. Обратно: в шеренге с чередованием первый и последний разного пола (10 — чётное), поэтому, замкнув её, получим хоровод с чередованием; по шеренге хоровод восстанавливается однозначно.</li>
+<li>Значит, каждому хороводу соответствуют ровно 10 шеренг, и хороводов в 10 раз меньше: \(\dfrac{28800}{10}=2880\).</li>
+</ol><p class="fin">Ответ: <span class="res">\(2880\)</span></p>`;
+SHORT['p-8-2'] = String.raw`<ol>
+<li>Чётных и нечётных цифр по 5, в числе должно быть 3 чётных и 3 нечётных цифры.</li>
+<li>Строк из 6 цифр (0 в начале разрешён): места для чётных — \(C_6^3=20\), на каждое место 5 цифр нужной чётности — \(5^6=15625\). Всего \(20\cdot15625=312500\).</li>
+<li>Не являются 6-значными числами строки с 0 в начале. 0 — чётная, на остальных 5 местах 2 чётные и 3 нечётные: \(C_5^2\cdot5^5=10\cdot3125=31250\).</li>
+<li>\(312500-31250=281250\).</li>
+</ol><p class="fin">Ответ: <span class="res">\(281250\)</span></p>`;
+SHORT['p-8-3'] = String.raw`<p>Пусть \(A,F,S\) — множества туристов, знающих английский, французский и испанский. По формуле включений и исключений (теорема 8.3)</p>\[|A\cup F\cup S|=20+15+11-7-5-3+2=33.\]<p>Ни одного языка не знают \(40-33=7\) человек.</p><p class="fin">Ответ: <span class="res">\(7\)</span></p>`;
+SHORT['p-8-4'] = String.raw`<p>Раскраска — подмножество клеток. \(A_{\text{В}},A_{\text{Н}},A_{\text{Л}},A_{\text{П}}\) — раскраски, где закрашена вся верхняя, нижняя, левая, правая линия. В пересечении закреплены клетки выбранных линий, остальные клетки свободны: \(2^{\text{число свободных}}\) раскрасок. По формуле включений и исключений:</p>
+<ol>
+<li>одна линия (3 клетки): \(4\cdot2^6=256\);</li>
+<li>две линии: параллельные (2 пары, 6 клеток) \(2\cdot2^3=16\), строка и столбец (4 пары, 5 клеток) \(4\cdot2^4=64\); всего \(80\);</li>
+<li>три линии (4 тройки, 7 клеток): \(4\cdot2^2=16\);</li>
+<li>четыре линии (8 клеток): \(2^1=2\).</li>
+</ol><p>\(256-80+16-2=190\).</p><p class="fin">Ответ: <span class="res">\(190\)</span></p>`;
+SHORT['p-10-1a'] = String.raw`<p>Пусть \(R,T\) рефлексивны и \(a\in A\) произвольно. Тогда \((a,a)\in R\) и \((a,a)\in T\). По определению композиции (берём \(c=a\)) \((a,a)\in T\circ R\). Так как \(a\) произвольно, \(T\circ R\) рефлексивна.</p><p class="fin">Ответ: <span class="res">да</span></p>`;
+SHORT['p-10-1b'] = String.raw`<p>Неверно. Контрпример: \(A=\{1,2\}\), \(R=T=\{(1,2),(2,1)\}\). Пар вида \((x,x)\) нет, оба отношения антирефлексивны. Но \((1,2)\in R\) и \((2,1)\in T\), поэтому \((1,1)\in T\circ R\) — композиция не антирефлексивна.</p><p class="fin">Ответ: <span class="res">нет</span></p>`;
+SHORT['p-10-2'] = String.raw`<p><b>\(\subseteq\) верно.</b> Пусть \((a,b)\in R\circ(S\cap T)\). Тогда \(\exists c:\ (a,c)\in S\cap T,\ (c,b)\in R\). Из \((a,c)\in S\), \((c,b)\in R\) получаем \((a,b)\in R\circ S\); из \((a,c)\in T\), \((c,b)\in R\) — \((a,b)\in R\circ T\). Значит, \((a,b)\in(R\circ S)\cap(R\circ T)\). Пара произвольная — включение доказано.</p>
+<p><b>\(\supseteq\) неверно.</b> \(A=\{a,b,c,d\}\), элементы различны; \(S=\{(a,c)\}\), \(T=\{(a,d)\}\), \(R=\{(c,b),(d,b)\}\). Тогда \((a,b)\in R\circ S\) (через \(c\)) и \((a,b)\in R\circ T\) (через \(d\)). Но \(S\cap T=\varnothing\), поэтому \(R\circ(S\cap T)=\varnothing\) и \((a,b)\notin R\circ(S\cap T)\).</p><p class="fin">Ответ: <span class="res">верно только \(\subseteq\)</span></p>`;
+SHORT['p-10-3'] = String.raw`<p>\(A=\{a,b,c,d\}\), \(R=\{(a,a),(b,c),(c,b),(d,a)\}\).</p>
+<ol>
+<li>Тотальная функция: у каждого элемента ровно одна пара (\(a\mapsto a,\ b\mapsto c,\ c\mapsto b,\ d\mapsto a\)).</li>
+<li>Не рефлексивно: \((b,b)\notin R\).</li>
+<li>Не антирефлексивно: \((a,a)\in R\).</li>
+<li>Не симметрично: \((d,a)\in R\), \((a,d)\notin R\).</li>
+<li>Не антисимметрично: \((b,c),(c,b)\in R\), \(b\ne c\).</li>
+<li>Не транзитивно: \((b,c),(c,b)\in R\), \((b,b)\notin R\).</li>
+</ol>`;
+SHORT['p-10-4'] = String.raw`<p>Антирефлексивность: пар \((x,x)\) нет. Антисимметричность: из \((x,y),(y,x)\) берём не больше одной, поэтому пар не больше 3 (по одной на \(\{1,2\},\{1,3\},\{2,3\}\)).</p>
+<ol>
+<li>0 пар: \(\varnothing\) — транзитивно, <b>1</b>.</li>
+<li>1 пара: \(3\cdot2=6\) вариантов, отношение из одной пары транзитивно, <b>6</b>.</li>
+<li>2 пары: два подмножества (\(C_3^2=3\) способа) имеют общий элемент. Из 4 направлений транзитивны 2 — обе пары выходят из общего элемента или обе входят в него; иначе есть \((x,y),(y,z)\) без \((x,z)\). Итого \(3\cdot2=\) <b>6</b>.</li>
+<li>3 пары: \(2^3=8\) направлений; циклы \(1\to2\to3\to1\) и \(1\to3\to2\to1\) не транзитивны, остальные вида \(x\to y,\ x\to z,\ y\to z\) транзитивны: \(8-2=\) <b>6</b>.</li>
+</ol><p>\(1+6+6+6=19\).</p><p class="fin">Ответ: <span class="res">\(19\)</span></p>`;
+SHORT['p-9-1a'] = String.raw`<p>Пронумеруем носки от 1 до 12. На каждом шаге берём носок с наименьшим номером среди ещё не разбитых на пары и выбираем ему пару: \(11,\ 9,\ 7,\ 5,\ 3,\ 1\) вариантов.</p><p>По разбиению эти выборы восстанавливаются однозначно (очередной носок задан правилом, его пара — разбиением), а любая цепочка выборов даёт разбиение. Поэтому каждое разбиение посчитано ровно один раз, и по правилу произведения</p>\[N=11\cdot9\cdot7\cdot5\cdot3\cdot1=10395.\]<p class="fin">Ответ: <span class="res">\(10395\)</span></p>`;
+SHORT['p-9-1b'] = String.raw`<p>Носки одного цвета неотличимы, поэтому разбиение задаётся типами пар: КК, СС, КС и пары с жёлтым (Ж) или зелёным (З). Ж в паре с З, К или С, так же З — разбираем 5 непересекающихся случаев, других нет.</p><p>Если после пар с Ж и З осталось \(r\) красных и \(s\) синих, а пар КС будет \(k\), то остальные образуют \(\frac{r-k}{2}\) пар КК и \(\frac{s-k}{2}\) пар СС. Значит, \(r-k\) и \(s-k\) чётны и неотрицательны, и каждое такое \(k\) даёт ровно одно разбиение.</p><ol><li>ЖЗ: 5 К, 5 С, \(k=1,3,5\) — 3.</li><li>ЖК, ЗК: 3 К, 5 С, \(k=1,3\) — 2.</li><li>ЖС, ЗС: 5 К, 3 С, \(k=1,3\) — 2.</li><li>ЖК, ЗС: 4 К, 4 С, \(k=0,2,4\) — 3.</li><li>ЖС, ЗК: 4 К, 4 С, \(k=0,2,4\) — 3.</li></ol><p>По правилу суммы \(N=3+2+2+3+3=13\).</p><p class="fin">Ответ: <span class="res">\(13\)</span></p>`;
+SHORT['p-9-1a'] = String.raw`<p>Берём первый носок и выбираем ему пару: <b>11 вариантов</b>. Затем берём первый из оставшихся носков: для него уже <b>9 вариантов</b>, потом <b>7, 5, 3, 1</b>.</p><p>Так каждое разбиение учитывается ровно один раз:</p>\[N=11\cdot9\cdot7\cdot5\cdot3\cdot1=\boxed{10395}.\]`;
+SHORT['p-9-1b'] = P_91B[0] + P_91B[1] + TBL_91B + P_91B[2] + String.raw`<p>Для фиксированных пар с жёлтым и зелёным носком каждое допустимое \(k\) задаёт ровно одно разбиение.</p>` + P_91B[4];
+
+SHORT['p-9-2'] = String.raw`<p>Букет — решение уравнения \(w+p+r=51\), где \(w,p,r\ge 0\) — числа белых, розовых и красных роз. Без ограничений (51 шар, 2 перегородки): \(C_{53}^{2}=1378\).</p><p>Вычитаем плохие букеты по формуле включений и исключений:</p><ol><li>\(w\ge 31\): кладём 31 белую, остаётся 20: \(C_{22}^{2}=231\);</li><li>\(p\ge 41\): кладём 41 розовую, остаётся 10: \(C_{12}^{2}=66\);</li><li>\(r\ge 51\): кладём 51 красную, остаётся 0: \(C_{2}^{2}=1\);</li><li>пересечения пусты: \(31+41=72>51\), для других пар сумма ещё больше.</li></ol><p>\(1378-231-66-1=1080\).</p><p class="fin">Ответ: <span class="res">\(1080\)</span></p>`;
+
+SHORT['p-9-3'] = P_93[0] + '<p><b>1. Одно вхождение</b></p>' + P_93[1] + '<p><b>2. Два вхождения</b></p>' + P_93[2] + '<p><b>3. Три вхождения</b></p>' + P_93[3] + '<p><b>Ответ</b></p>' + P_93[4];
+
+SHORT['p-9-4'] = P_94.join('');
+
+SHORT['p-11-1'] = String.raw`<p>От противного: пусть \(C_1\cap C_2\ne\varnothing\), \(C_1\not\subseteq C_2\), \(C_2\not\subseteq C_1\). Возьмём \(a\in C_1\setminus C_2\), \(b\in C_2\setminus C_1\), \(c\in C_1\cap C_2\).</p><ol><li>\(a,c\in C_1\Rightarrow(a,c)\in E_1\); \(b,c\in C_2\Rightarrow(c,b)\in E_2\) (теорема 11.7).</li><li>Обе пары в \(E_1\cup E_2\), оно транзитивно \(\Rightarrow(a,b)\in E_1\cup E_2\).</li><li>Если \((a,b)\in E_1\), то \(b\in C_1\) — противоречие; если \((a,b)\in E_2\), то \(a\in C_2\) — противоречие.</li></ol><p>Значит, \(C_1\cap C_2=\varnothing\), или \(C_1\subseteq C_2\), или \(C_2\subseteq C_1\).</p>`;
+SHORT['p-11-2'] = String.raw`<ol><li>Пусть вершин \(n\). У каждой вершины степень не больше \(n-1\), поэтому \(26\le n(n-1)\).</li><li>\(n=5\): \(5\cdot4=20&lt;26\), значит, \(n\ge6\).</li><li>Пример: \(K_6\) без двух рёбер, сумма степеней \(30-4=26\).</li></ol><p class="fin">Ответ: <span class="res">\(6\)</span></p>`;
+SHORT['p-11-3'] = String.raw`<ol><li>По ребру две цифры меняются на \(\pm1\), сумма цифр меняется на \(-2, 0, +2\) — чётность суммы сохраняется. Слова с чётной и нечётной суммой в разных компонентах.</li><li>Путь из \(abc\): пока \(c&gt;0\) — в \(a(b-1)(c-1)\) (при \(b=0\) — в \(a1(c-1)\)), получаем \(ab'0\); пока \(b'&gt;0\) — в \((a-1)(b'-1)0\) (при \(a=0\) — в \(1(b'-1)0\)), получаем \(a'00\); далее \(a'00\to(a'-1)10\to(a'-2)00\) до \(000\) или \(100\).</li><li>Чётные слова приходят в \(000\), нечётные — в \(100\): каждая чётность — одна компонента.</li></ol><p class="fin">Ответ: <span class="res">\(2\)</span></p>`;
+
+SHORT['p-11-4'] = String.raw`<p>Пусть мальчиков \(m\), девочек \(d\). Знакомство взаимно — знакомства являются рёбрами неориентированного графа.</p><ol><li>Пары «знакомые мальчик и девочка»: по мальчикам \(5m\), по девочкам \(5d\). Это одно множество, поэтому \(5m=5d\), \(m=d\).</li><li>Граф только на мальчиках: степень каждой вершины 5. По теореме 11.10 \(5m=2|E|\), значит \(5m\) чётно и \(m=2k\).</li><li>Детей \(m+d=2m=4k\) — делится на 4.</li></ol>`;
+
+/* ===== Состояние ===== */
+const LS_KEY = 'diskra-kr-progress-v1';
+let status = {};
+try { status = JSON.parse(localStorage.getItem(LS_KEY) || '{}') || {}; } catch (e) { status = {}; }
+const saveStatus = () => { try { localStorage.setItem(LS_KEY, JSON.stringify(status)); } catch (e) { /* хранилище недоступно */ } };
+const ST_LABEL = { '': 'не начато', learn: 'учу', know: 'знаю' };
+const reduceMotion = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+/* ===== MathJax ===== */
+let mjChain = Promise.resolve();
+const mjReady = () => !!(window.__mjReady && window.MathJax && window.MathJax.typesetPromise);
+function ensureTypeset(view) {
+  if (!view || !mjReady() || view.dataset.mj === 'done' || view.dataset.mj === 'busy') return mjChain;
+  const rev = view.dataset.rev;
+  view.dataset.mj = 'busy';
+  mjChain = mjChain
+    .then(() => window.MathJax.typesetPromise([view]))
+    .catch(err => console.warn('MathJax:', err))
+    .then(() => {
+      if (view.dataset.rev === rev) view.dataset.mj = 'done';
+      else { view.dataset.mj = 'dirty'; Promise.resolve().then(() => ensureTypeset(view)); }
+    });
+  return mjChain;
+}
+function resetMath(view) {
+  if (view.dataset.mj === 'done' && mjReady() && window.MathJax.typesetClear) {
+    try { window.MathJax.typesetClear([view]); } catch (e) { /* ничего */ }
+  }
+  view.dataset.rev = String(Date.now() + Math.random());
+  view.dataset.mj = 'dirty';
+}
+
+/* ===== Теория: заголовки, оглавление, «где нужно» ===== */
+const TH = {};
+$$('.tcard[data-t]').forEach(c => { TH[c.dataset.t] = $('.tcard-h', c).textContent.trim(); });
+$('#toc').innerHTML = $$('.tgroup').map(g => `<div class="toc-row"><span class="toc-h">Листок ${g.dataset.sheet}</span>${$$('.tcard', g).map(c => `<a class="chip" href="#${c.dataset.t}">${TH[c.dataset.t]}</a>`).join('')}</div>`).join('');
+$$('[data-used]').forEach(el => {
+  const ids = ORDER.filter(id => P[id].theory.includes(el.dataset.used));
+  el.innerHTML = ids.length ? `<span class="used-h">Где нужно:</span>${ids.map(id => `<a class="chip small" href="#${id}">${P[id].code}</a>`).join('')}` : '';
+});
+ORDER.forEach(id => P[id].theory.forEach(t => { if (!TH[t]) console.warn('Нет карточки теории', t, 'для', id); }));
+
+/* ===== Отрисовка ===== */
+const views = { practice: $('#view-practice'), problem: $('#view-problem'), theory: $('#view-theory'), progress: $('#view-progress') };
+views.practice.dataset.mj = 'done';
+views.progress.dataset.mj = 'done';
+let currentView = null, target = null;
+
+function plural(n, one, few, many) {
+  const a = n % 10, b = n % 100;
+  if (a === 1 && b !== 11) return one;
+  if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return few;
+  return many;
+}
+const dot = id => `<span class="dot dot-${status[id] || 'none'}" role="img" aria-label="Статус: ${ST_LABEL[status[id] || '']}"></span>`;
+function seg(id) {
+  const s = status[id] || '';
+  return `<div class="seg" role="group" data-id="${id}" aria-label="Статус задачи ${P[id].code}">${[['', 'Не начато'], ['learn', 'Учу'], ['know', 'Знаю']].map(([v, l]) => `<button type="button" data-act="status" data-id="${id}" data-v="${v}" aria-pressed="${s === v}">${l}</button>`).join('')}</div>`;
+}
+
+function renderPractice() {
+  $('#sheets').innerHTML = SHEETS.map(s => {
+    const n = new Set(s.probs.map(id => P[id].code.replace(/[аб]$/, ''))).size;
+    return `<section class="sheet" id="${s.id}" aria-labelledby="${s.id}-h">
+      <div class="sheet-h"><h3 id="${s.id}-h">${s.title}</h3><span class="sheet-n">${n} ${plural(n, 'задача', 'задачи', 'задач')}</span></div>
+      <p class="sheet-topic">${s.topic}</p>
+      <ul class="plist">${s.probs.map(id => `<li><a class="prow" href="#${id}"><span class="pcode">${P[id].code}</span><span class="ptitle">${P[id].short}</span>${SOL[id] ? '' : '<span class="tag">решение позже</span>'}${dot(id)}</a></li>`).join('')}</ul>
+    </section>`;
+  }).join('');
+}
+
+function renderAnswer(a) {
+  if (!a) return '';
+  let ctrl = '';
+  if (a.kind === 'number') ctrl = `<div class="ans-row"><label>Твой ответ<input type="text" inputmode="numeric" autocomplete="off" spellcheck="false" data-check="${esc(a.value)}"></label><button type="button" class="btn small" data-act="check-answer">Проверить</button><span class="fb" aria-live="polite"></span></div>`;
+  else if (a.kind === 'choice') ctrl = `<div class="ans-row" role="group" aria-label="Выбери ответ">${a.options.map(o => `<button type="button" class="opt" data-act="choice" data-ok="${o === a.value}" aria-pressed="false">${o}</button>`).join('')}<span class="fb" aria-live="polite"></span></div>`;
+  return `<div class="answer"><div class="ans-h">Ответ</div>${ctrl}<button type="button" class="link" data-act="show-answer" aria-expanded="false">Показать ответ</button><div class="ans-body collapsed">${a.show}</div></div>`;
+}
+function renderSolution(id) {
+  const s = SOL[id];
+  if (!s) return '<div class="empty"><p><b>Решение пока не добавлено.</b> Когда пришлёшь, оно появится здесь по шагам.</p><p>А пока разбери теорию к задаче — ссылки выше.</p></div>';
+  const hasAdd = s.steps.some(st => /class="add"/.test(st.b));
+  const steps = s.steps.map((st, i) => `<li class="step" data-i="${i}">
+      <div class="step-head"><span class="step-n" aria-hidden="true">${i + 1}</span><span class="step-t">${st.t ? st.t : '<span class="muted-t">Шаг ' + (i + 1) + '</span>'}</span><button type="button" class="step-toggle" data-act="step" aria-expanded="false">Показать</button></div>
+      ${st.check ? `<div class="step-check"><label>${st.q || 'Твой результат'}<input type="text" inputmode="numeric" autocomplete="off" spellcheck="false" data-check="${esc(st.check)}"></label><button type="button" class="btn small" data-act="check-step">Проверить</button><span class="fb" aria-live="polite"></span></div>` : ''}
+      <div class="step-body collapsed">${st.b}${st.res ? `<p class="step-res"><span class="res">${st.res}</span></p>` : ''}</div>
+    </li>`).join('');
+  return `<div class="sol">
+    ${s.src ? `<p class="sol-src">${s.src}</p>` : ''}
+    ${s.intro ? `<div class="sol-intro">${s.intro}</div>` : ''}
+    <div class="sol-bar"><button type="button" class="btn" data-act="next-step">Открыть следующий шаг</button><button type="button" class="btn ghost" data-act="all-steps">Показать всё</button></div>
+    ${hasAdd ? '<p class="legend"><span class="add">Так выделено</span> то, что добавлено к исходному решению, чтобы не терять баллы.</p>' : ''}
+    <ol class="steps">${steps}</ol>
+    ${s.notes ? `<div class="notes"><div class="notes-h">Мои замечания — в твоё решение не входят</div>${s.notes}</div>` : ''}
+    ${renderAnswer(s.answer)}
+  </div>`;
+}
+function renderShort(id) {
+  const s = SHORT[id];
+  if (!s) return '';
+  return `<section class="block"><div class="short-h"><h2>Краткое решение для КР</h2><button type="button" class="btn ghost small" data-act="toggle-short" aria-expanded="true">Спрятать и проверить себя</button></div><div class="short">${s}</div></section>`;
+}
+function renderProblem(id) {
+  const p = P[id], sh = SHEETS.find(s => s.n === p.sheet);
+  const i = ORDER.indexOf(id), prev = ORDER[i - 1], next = ORDER[i + 1];
+  resetMath(views.problem);
+  views.problem.innerHTML = `<div class="wrap">
+    <header class="page-head">
+      <nav class="crumbs" aria-label="Где ты"><a href="#practice">Листки</a><span aria-hidden="true">/</span><a href="#${sh.id}">${sh.title}</a></nav>
+      <h1 class="page-title"><span class="p-code">${p.code}</span> ${p.short}</h1>
+    </header>
+    <article class="statement" aria-label="Условие"><div class="st-label">Условие${p.part ? ', пункт ' + p.part : ''}</div>${p.statement}</article>
+    <section class="block"><h2>Теория к задаче</h2><div class="chips">${p.theory.map(t => `<a class="chip" href="#${t}">${TH[t] || t}</a>`).join('')}</div></section>
+    <section class="block"><h2>Моё решение</h2>${renderSolution(id)}</section>
+    ${renderShort(id)}
+    <section class="block"><h2>Как я её знаю</h2>${seg(id)}</section>
+    <nav class="pager" aria-label="Соседние задачи">${prev ? `<a class="prev" href="#${prev}"><small>Предыдущая</small>${P[prev].code} ${P[prev].short}</a>` : '<span></span>'}${next ? `<a class="next" href="#${next}"><small>Следующая</small>${P[next].code} ${P[next].short}</a>` : ''}</nav>
+  </div>`;
+  if (p.part) $$('.statement [data-part]', views.problem).forEach(el => el.classList.toggle('cur', el.dataset.part === p.part));
+  $$('.sol', views.problem).forEach(updateSolBar);
+}
+function renderProgress() {
+  views.progress.innerHTML = `<div class="wrap">
+    <header class="page-head"><h1 class="page-title">Мой прогресс</h1><div id="pg-summary"></div></header>
+    ${SHEETS.map(s => `<section class="pg-sheet"><h2>${s.title}</h2><ul class="pg-list">${s.probs.map(id => `<li class="pg-row"><a class="pg-link" href="#${id}"><span class="pcode">${P[id].code}</span><span>${P[id].short}</span></a>${seg(id)}</li>`).join('')}</ul></section>`).join('')}
+    <p class="pg-note">Отметки хранятся только в этом браузере.</p>
+    <button type="button" class="btn ghost" data-act="reset">Сбросить прогресс</button>
+  </div>`;
+  renderSummary();
+}
+function renderSummary() {
+  const box = $('#pg-summary');
+  if (!box) return;
+  const all = ORDER.length, know = ORDER.filter(id => status[id] === 'know').length, learn = ORDER.filter(id => status[id] === 'learn').length;
+  box.innerHTML = `<p class="lead">Знаю ${know} из ${all}, учу ${learn}.</p><div class="meter" role="img" aria-label="Знаю ${know}, учу ${learn} из ${all}"><span class="m-know"></span><span class="m-learn"></span></div>`;
+  $('.m-know', box).style.width = (know / all * 100) + '%';
+  $('.m-learn', box).style.width = (learn / all * 100) + '%';
+}
+
+/* ===== Шаги и ответы ===== */
+function updateSolBar(sol) {
+  if (!sol) return;
+  const closed = $$('.step:not(.open)', sol).length;
+  const nb = $('[data-act="next-step"]', sol), ab = $('[data-act="all-steps"]', sol);
+  nb.disabled = closed === 0;
+  nb.textContent = closed ? 'Открыть следующий шаг' : 'Все шаги открыты';
+  ab.textContent = closed ? 'Показать всё' : 'Скрыть всё';
+}
+function openStep(st, open) {
+  st.classList.toggle('open', open);
+  $('.step-body', st).classList.toggle('collapsed', !open);
+  const t = $('.step-toggle', st);
+  t.setAttribute('aria-expanded', String(open));
+  t.textContent = open ? 'Скрыть' : 'Показать';
+  updateSolBar(st.closest('.sol'));
+}
+function openAnswer(a, open) {
+  const btn = $('[data-act="show-answer"]', a);
+  btn.setAttribute('aria-expanded', String(open));
+  btn.textContent = open ? 'Скрыть ответ' : 'Показать ответ';
+  $('.ans-body', a).classList.toggle('collapsed', !open);
+}
+const norm = s => String(s).toLowerCase().replace(/[\s\u00a0]/g, '').replace(/,/g, '.').replace(/ё/g, 'е');
+function checkInput(box, wrongMsg) {
+  const inp = $('input', box), fb = $('.fb', box);
+  if (!inp.value.trim()) { fb.textContent = 'Введи число'; fb.className = 'fb bad'; inp.focus(); return false; }
+  const ok = inp.dataset.check.split('|').some(v => norm(v) === norm(inp.value));
+  fb.textContent = ok ? 'Верно' : wrongMsg;
+  fb.className = 'fb ' + (ok ? 'ok' : 'bad');
+  return ok;
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (!b) return;
+  const act = b.dataset.act;
+  if (act === 'status') {
+    const id = b.dataset.id, v = b.dataset.v;
+    if (v) status[id] = v; else delete status[id];
+    saveStatus();
+    $$(`.seg[data-id="${id}"] button`).forEach(x => x.setAttribute('aria-pressed', String(x.dataset.v === v)));
+    renderSummary();
+  } else if (act === 'step') {
+    const st = b.closest('.step');
+    openStep(st, !st.classList.contains('open'));
+  } else if (act === 'next-step') {
+    const st = $('.step:not(.open)', b.closest('.sol'));
+    if (st) { openStep(st, true); st.scrollIntoView({ block: 'nearest', behavior: reduceMotion() ? 'auto' : 'smooth' }); }
+  } else if (act === 'all-steps') {
+    const sol = b.closest('.sol'), anyClosed = !!$('.step:not(.open)', sol);
+    $$('.step', sol).forEach(st => openStep(st, anyClosed));
+  } else if (act === 'check-step') {
+    if (checkInput(b.closest('.step-check'), 'Не сходится. Подумай ещё или открой шаг')) openStep(b.closest('.step'), true);
+  } else if (act === 'check-answer') {
+    if (checkInput(b.closest('.ans-row'), 'Не сходится. Пройди шаги ещё раз')) openAnswer(b.closest('.answer'), true);
+  } else if (act === 'choice') {
+    const row = b.closest('.ans-row'), ok = b.dataset.ok === 'true', fb = $('.fb', row);
+    $$('.opt', row).forEach(o => { o.classList.remove('is-ok', 'is-bad'); o.setAttribute('aria-pressed', String(o === b)); });
+    b.classList.add(ok ? 'is-ok' : 'is-bad');
+    fb.textContent = ok ? 'Верно' : 'Неверно. Посмотри шаги';
+    fb.className = 'fb ' + (ok ? 'ok' : 'bad');
+    if (ok) openAnswer(b.closest('.answer'), true);
+  } else if (act === 'show-answer') {
+    openAnswer(b.closest('.answer'), b.getAttribute('aria-expanded') !== 'true');
+  } else if (act === 'toggle-short') {
+    const box = $('.short', b.closest('.block')), open = b.getAttribute('aria-expanded') !== 'true';
+    box.classList.toggle('collapsed', !open);
+    b.setAttribute('aria-expanded', String(open));
+    b.textContent = open ? 'Спрятать и проверить себя' : 'Показать краткое решение';
+  } else if (act === 'reset') {
+    if (b.dataset.armed !== '1') {
+      b.dataset.armed = '1';
+      b.textContent = 'Точно сбросить? Нажми ещё раз';
+      setTimeout(() => { if (b.isConnected) { b.dataset.armed = ''; b.textContent = 'Сбросить прогресс'; } }, 4000);
+      return;
+    }
+    status = {};
+    saveStatus();
+    renderProgress();
+  }
+});
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || !e.target.matches('input[data-check]')) return;
+  e.preventDefault();
+  const btn = $('[data-act^="check"]', e.target.closest('.step-check, .ans-row'));
+  if (btn) btn.click();
+});
+
+/* ===== Навигация ===== */
+function scrollToTarget(flash) {
+  if (!target) return;
+  target.scrollIntoView({ block: 'start' });
+  if (flash) { target.classList.remove('is-target'); void target.offsetWidth; target.classList.add('is-target'); }
+}
+function show(name, arg) {
+  Object.entries(views).forEach(([k, v]) => { v.hidden = k !== name; });
+  $$('.tabs a').forEach(a => {
+    const on = a.dataset.tab === name || (a.dataset.tab === 'practice' && name === 'problem');
+    if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+  currentView = views[name];
+  if (name === 'practice') renderPractice();
+  else if (name === 'problem') renderProblem(arg);
+  else if (name === 'progress') renderProgress();
+  document.title = name === 'problem' ? `${P[arg].code} — Дискра` : name === 'theory' ? 'Теория — Дискра' : name === 'progress' ? 'Мой прогресс — Дискра' : 'Дискра — практикум к КР';
+  target = null;
+  if (name === 'theory' && arg) target = document.getElementById('card-' + arg);
+  if (name === 'practice' && arg) target = document.getElementById(arg);
+  if (target) scrollToTarget(true); else window.scrollTo(0, 0);
+  const wasDone = currentView.dataset.mj === 'done';
+  ensureTypeset(currentView).then(() => { if (!wasDone && target) scrollToTarget(false); });
+}
+function route() {
+  const h = decodeURIComponent(location.hash.replace(/^#/, ''));
+  if (!h || h === 'practice') return show('practice');
+  if (/^sheet-(8|9|10|11)$/.test(h)) return show('practice', h);
+  if (h === 'theory') return show('theory');
+  if (TH[h]) return show('theory', h);
+  if (h === 'progress') return show('progress');
+  if (P[h]) return show('problem', h);
+  return show('practice');
+}
+window.addEventListener('hashchange', route);
+document.addEventListener('mj-ready', () => {
+  if (!currentView) return;
+  const wasDone = currentView.dataset.mj === 'done';
+  ensureTypeset(currentView).then(() => { if (!wasDone && target) scrollToTarget(false); });
+});
+route();
+})();
+
+</script>
+</body>
+</html>
