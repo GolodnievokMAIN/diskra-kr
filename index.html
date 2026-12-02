@@ -263,10 +263,6 @@ input[data-check]{font-size:15px;width:8.5em;padding:6px 10px;border:1px solid v
 .notes{margin-top:16px;padding:10px 16px;border-left:3px solid var(--warn);background:var(--warn-soft);border-radius:0 10px 10px 0;font-family:var(--serif);font-size:16.5px;line-height:1.6}
 .notes-h{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--warn);margin-bottom:2px}
 .notes p{margin:.4em 0}
-.errs{list-style:none;margin:0;padding:0}
-.errs li{background:var(--bad-soft);border-left:3px solid var(--bad);border-radius:0 10px 10px 0;padding:9px 14px;margin:8px 0;font-family:var(--serif);font-size:16.5px;line-height:1.58}
-.errs li b{color:var(--bad)}
-.errs-empty{color:var(--muted);margin:0}
 .muted-t{color:var(--muted);font-weight:400}
 
 /* прогресс */
@@ -1648,40 +1644,6 @@ function renderSolution(id) {
     ${renderAnswer(s.answer)}
   </div>`;
 }
-/* ===== Частые ошибки (из прорешивания) ===== */
-const ERR = {
-  'p-8-1': [
-    String.raw`<b>Забыл про чередование.</b> Посчитал все шеренги \(10!\), а нужны только чередующиеся: \(2\cdot5!\cdot5!=28800\).`,
-    String.raw`<b>Ошибка в \(10!\).</b> \(10!=3\,628\,800\).`,
-    String.raw`<b>Не сказал обратное:</b> шеренга с чередованием замыкается в хоровод с чередованием (первый и последний — разного пола).`
-  ],
-  'p-8-2': [
-    String.raw`<b>Лишняя пятёрка в степенях.</b> Взял \(5^7=78\,125\) вместо \(5^6=15\,625\) и \(5^6\) вместо \(5^5=3125\). Проверяй: множителей столько же, сколько позиций. \(5^3=125,\ 5^4=625,\ 5^5=3125,\ 5^6=15\,625\).`
-  ],
-  'p-8-3': [
-    String.raw`<b>Оформление:</b> писать модули \(|A|,\ |A\cap B|\), а не просто \(A,\ A\cap B\); \(A\) — <i>множество туристов</i>, знающих английский.`
-  ],
-  'p-8-4': [
-    String.raw`<b>Все пары линий посчитал одинаковыми:</b> \(6\cdot2^4=96\). Пары двух видов: параллельные \(2\cdot2^3=16\) и строка + столбец \(4\cdot2^4=64\), всего \(80\).`,
-    String.raw`<b>Неправильно ввёл множества:</b> «хотя бы одна линия», «хотя бы две». Надо \(A_1,\dots,A_4\) — закрашена конкретная линия, и считать \(|A_1\cup\dots\cup A_4|\).`
-  ],
-  'p-9-1a': [
-    String.raw`<b>Не написал, почему каждое разбиение посчитано ровно один раз.</b> «Первый» носок — с наименьшим номером среди ещё не разбитых, поэтому порядок пар не возникает.`
-  ],
-  'p-9-1b': [
-    String.raw`<b>Неясный заголовок столбца</b> «пар» — писать «число пар КК».`,
-    String.raw`<b>Не объяснил, почему других случаев нет:</b> жёлтый — в паре с зелёным, красным или синим, и так же зелёный.`
-  ],
-  'p-9-2': [
-    String.raw`<b>Не поделил на 2:</b> взял \(53\cdot52=2756\) вместо \(C_{53}^2=1378\). Получил 2458 вместо 1080.`,
-    String.raw`<b>Не объяснил, что пересечения пусты:</b> \(31+41=72>51\) — два нарушения сразу невозможны.`,
-    String.raw`<b>Подписи:</b> плохие случаи — \(w\ge31,\ p\ge41,\ r\ge51\), а не \(w\le30\) и т. д.`
-  ]
-};
-function renderErrors(id) {
-  const list = ERR[id] || [];
-  return `<section class="block"><h2>Частые ошибки</h2>${list.length ? `<ul class="errs">${list.map(e => `<li>${e}</li>`).join('')}</ul>` : '<p class="errs-empty">Пока ошибок не было. Сюда попадут ошибки из следующих кругов.</p>'}</section>`;
-}
 function renderShort(id) {
   const s = SHORT[id];
   if (!s) return '';
@@ -1700,7 +1662,6 @@ function renderProblem(id) {
     <section class="block"><h2>Теория к задаче</h2><div class="chips">${p.theory.map(t => `<a class="chip" href="#${t}">${TH[t] || t}</a>`).join('')}</div></section>
     <section class="block"><h2>Моё решение</h2>${renderSolution(id)}</section>
     ${renderShort(id)}
-    ${renderErrors(id)}
     <section class="block"><h2>Как я её знаю</h2>${seg(id)}</section>
     <nav class="pager" aria-label="Соседние задачи">${prev ? `<a class="prev" href="#${prev}"><small>Предыдущая</small>${P[prev].code} ${P[prev].short}</a>` : '<span></span>'}${next ? `<a class="next" href="#${next}"><small>Следующая</small>${P[next].code} ${P[next].short}</a>` : ''}</nav>
   </div>`;
